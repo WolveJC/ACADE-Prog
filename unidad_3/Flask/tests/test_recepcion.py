@@ -351,13 +351,13 @@ def test_recibir_resuelve_la_alerta_de_reponer_y_no_altera_la_demanda(con_invent
     antes = con_inventario.get("/pedir_stock").get_data(as_text=True)
     assert "Reponer · sugerido" not in antes  # 20 u. cubren 4/día × (2+1)
     con_inventario.post("/pedir_stock", data={"pedido_stock[1]": "18"}, headers=JSON_HEADERS)
-    # La retirada de hoy también cuenta: 
+    # La retirada de hoy también cuenta:
     # (14 días × 4 + 18) / 14 = 5.3 u./día → necesita 5.3 × 3 = 15.9; quedan 2
     assert "Reponer · sugerido 14" in con_inventario.get("/pedir_stock").get_data(as_text=True)
     recibir(con_inventario, **{"recepcion_cantidad[1]": "100"})
     despues = con_inventario.get("/pedir_stock").get_data(as_text=True)
     assert "Reponer · sugerido" not in despues
-    # la entrada de 100 no infló el consumo: 
+    # la entrada de 100 no infló el consumo:
     # sigue en 74 u. / 14 d = 5.3 (solo cuentan las retiradas)
     demanda_html = con_inventario.get("/demanda").get_data(as_text=True)
     assert "5.3" in demanda_html and ">Entrada<" in demanda_html

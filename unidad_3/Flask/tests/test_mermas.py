@@ -1,5 +1,5 @@
 """
-Pruebas de las mermas: 
+Pruebas de las mermas:
 mercancía descartada (vencida, dañada...) que no cuenta como demanda.
 """
 
@@ -374,7 +374,7 @@ def test_una_merma_no_infla_la_demanda_pero_una_retirada_si(con_inventario):
     assert '<td class="text-center">20</td>' in pagina  # …y las 20 salen como merma
     assert "Merma · vencido" in pagina and "5.4" not in pagina
 
-    # Las mismas 20 unidades registradas como una retirada normal 
+    # Las mismas 20 unidades registradas como una retirada normal
     # SÍ distorsionan (76 u. / 14 d = 5.4)
     con_inventario.post("/pedir_stock", data={"pedido_stock[1]": "20"}, headers=JSON_HEADERS)
     assert "5.4" in con_inventario.get("/demanda").get_data(as_text=True)
@@ -392,7 +392,7 @@ def test_flujo_recibir_un_lote_fresco_con_unidades_vencidas_y_descartar_solo_lo_
         "Fecha límite"
     ] == VENCIDA
     assert "Vencido · 5 u.</span>" in con_inventario.get("/pedir_stock").get_data(as_text=True)
-    # Se descarta solo el lote vencido: los otros dos (42 u. frescas) 
+    # Se descarta solo el lote vencido: los otros dos (42 u. frescas)
     # no se tocan y el aviso desaparece.
     descartar(con_inventario)
     leche = producto_exportado(con_inventario, "1")

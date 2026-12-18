@@ -12,7 +12,7 @@ from app import create_app  # noqa: E402
 def app(tmp_path):
     # Descarte automático APAGADO por defecto: muchas pruebas usan fechas pasadas a propósito para
     # comprobar las alertas de "vencido". El descarte automático tiene sus propias pruebas
-    # (fixture `app_con_descarte`) y se verifica además con el navegador, 
+    # (fixture `app_con_descarte`) y se verifica además con el navegador,
     # que usa la configuración real.
     return create_app(
         {
@@ -65,8 +65,8 @@ def subir(client, contenido, nombre="inv.csv", tipo="text/csv", headers=None):
 
 
 def historial_csv(filas, hoy=None):
-    """CSV de historial a partir de 
-    (días_atrás, código, cantidad[, evento[, tipo[, motivo]]]) 
+    """CSV de historial a partir de
+    (días_atrás, código, cantidad[, evento[, tipo[, motivo]]])
     relativos a hoy."""
     import datetime
 

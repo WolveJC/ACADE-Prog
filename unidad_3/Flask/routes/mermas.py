@@ -62,9 +62,8 @@ def mermas():
             "mermas.html",
             lineas=lineas,
             unidades_vencidas=sum(
-                linea["lote"]["Cantidad"] 
-                for linea in lineas if linea["vencido"]
-                ),
+                linea["lote"]["Cantidad"] for linea in lineas if linea["vencido"]
+            ),
             hoy=hoy.isoformat(),
             preparar=request.args.get("preparar") == "vencidos",
             etiquetas=logica.ETIQUETA_MOTIVO,

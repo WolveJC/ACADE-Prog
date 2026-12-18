@@ -1,5 +1,5 @@
 """
-Pruebas de la gestión de productos: 
+Pruebas de la gestión de productos:
 agregar, editar y quitar SIN borrar el resto del inventario.
 """
 

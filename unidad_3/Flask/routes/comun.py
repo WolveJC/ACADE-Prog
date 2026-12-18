@@ -196,10 +196,10 @@ def responder(
     **extra: Any,
 ):
     """
-    Respuesta coherente para clientes JS y navegadores sin JS.
+        Respuesta coherente para clientes JS y navegadores sin JS.
 
-- Cliente JS: JSON {"message": ..., **extra} con el código de estado real.
-- Sin JS: mensaje flash (se muestra como toast) y redirección a `destino`.
+    - Cliente JS: JSON {"message": ..., **extra} con el código de estado real.
+    - Sin JS: mensaje flash (se muestra como toast) y redirección a `destino`.
     """
     if quiere_json():
         return jsonify({"message": mensaje, **extra}), estado

@@ -1,5 +1,5 @@
 """
-Pruebas de lotes: 
+Pruebas de lotes:
 unidades que comparten fecha de caducidad, FEFO, descarte automático y aviso de fecha faltante.
 """
 
@@ -121,13 +121,11 @@ def test_fefo_con_muchos_casos_aleatorios_conserva_las_unidades_y_el_orden():
         q = L.consumir_fefo(p, pedido)
         assert q["Cantidad"] == p["Cantidad"] - pedido  # se descuenta exactamente lo pedido
         fechas = [lote["Fecha límite"] for lote in q["Lotes"]]
-        assert fechas == sorted(
-            fechas, key=lambda f: (f == "", f)
-            ) and len(set(fechas)) == len(
-                fechas
-            )
+        assert fechas == sorted(fechas, key=lambda f: (f == "", f)) and len(set(fechas)) == len(
+            fechas
+        )
         # lo que se consumió salió de los lotes que caducaban antes:
-        # si queda algo de un lote, no queda ningún lote anterior (con fecha) 
+        # si queda algo de un lote, no queda ningún lote anterior (con fecha)
         # intacto o parcial más viejo que uno ya agotado
         antes = {lote["Fecha límite"]: lote["Cantidad"] for lote in p["Lotes"]}
         despues = {lote["Fecha límite"]: lote["Cantidad"] for lote in q["Lotes"]}
@@ -487,11 +485,9 @@ def test_la_retirada_sale_del_lote_que_caduca_antes_y_pasa_al_siguiente(client):
     r = client.post("/pedir_stock", data={"pedido_stock[1]": "12"}, headers=JSON_HEADERS)
     assert r.status_code == 200 and r.get_json()["hubo_cambios"] is True
     leche = exportado(client, "1")
-    assert [
-        (lote["Fecha límite"], 
-        lote["Cantidad"]) 
-        for lote in leche["Lotes"]] == [(hoy_mas(20), 28)
-        ]
+    assert [(lote["Fecha límite"], lote["Cantidad"]) for lote in leche["Lotes"]] == [
+        (hoy_mas(20), 28)
+    ]
     assert (
         leche["Fecha límite"] == hoy_mas(20) and leche["Cantidad"] == 28
     )  # la fecha mostrada avanzó

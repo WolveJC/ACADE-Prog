@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 
 import requests
 from dotenv import load_dotenv
-from flask import Flask, Response, jsonify, request, send_file
+from flask import Flask, Response, jsonify, request
 from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
@@ -226,17 +226,18 @@ def proxy_imagen():
             return jsonify({"error": "Tipo de contenido no permitido."}), 415
 
         # Inyectamos cabeceras explicitas para evitar el bloqueo CORP/CORS del navegador
-        response = send_file(io.BytesIO(resp.content), mimetype=content_type)
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["Cross-Origin-Resource-Policy"] = "cross-origin"
-        # Opcional: Cache por 1 dia para acelerar la app
-        response.headers["Cache-Control"] = "public, max-age=86400"
+        headers = {
+            "X-Content-Type-Options": "nosniff",
+            "Cross-Origin-Resource-Policy": "cross-origin",
+            # Opcional: Cache por 1 dia para acelerar la app
+            "Cache-Control": "public, max-age=86400",
+        }
         origin = request.headers.get("Origin", "").rstrip("/")
         if origin in ALLOWED_ORIGINS:
-            response.headers["Access-Control-Allow-Origin"] = origin
-            response.headers["Vary"] = "Origin"
+            headers["Access-Control-Allow-Origin"] = origin
+            headers["Vary"] = "Origin"
 
-        return response
+        return Response(resp.content, status=200, mimetype=content_type, headers=headers)
     except requests.RequestException:
         return jsonify({"error": "No se pudo obtener la imagen."}), 502
 

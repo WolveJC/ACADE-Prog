@@ -58,7 +58,7 @@ def _pagina(
     estado: int = 200,
 ):
     """
-    Página de productos. 
+    Página de productos.
     Con errores se vuelve a mostrar el formulario con lo que se escribió.
     """
     lista = lista or []
@@ -109,8 +109,7 @@ def productos():
 
     mensaje = f"Producto «{producto['Nombre']}» agregado con el código {producto['Código']}."
     previos = sum(
-        1 for m in almacen().leer_movimientos(inventario_id()) 
-        if m["codigo"] == producto["Código"]
+        1 for m in almacen().leer_movimientos(inventario_id()) if m["codigo"] == producto["Código"]
     )
     if previos:
         mensaje += (
@@ -152,10 +151,8 @@ def editar(codigo: str):
 
     if request.method == "GET":
         filas = [
-            (lote["Fecha límite"], 
-            lote["Cantidad"]) 
-            for lote in servicio_lotes.lotes_de(actual)
-            ]
+            (lote["Fecha límite"], lote["Cantidad"]) for lote in servicio_lotes.lotes_de(actual)
+        ]
         return pagina(_valores_de(actual), filas + [("", "")] * FILAS_LOTES_VACIAS)
 
     fechas = request.form.getlist("lote_fecha")
@@ -199,11 +196,7 @@ def eliminar(codigo: str):
         actualizar_inventario(nuevos)
     except OSError:
         current_app.logger.exception("No se pudo quitar el producto")
-        return responder(
-            "No se pudo quitar el producto. Inténtalo de nuevo.", 
-            500, 
-            destino=destino
-            )
+        return responder("No se pudo quitar el producto. Inténtalo de nuevo.", 500, destino=destino)
     return responder(
         f"Producto «{quitado['Nombre']}» quitado del inventario. "
         "Su historial de movimientos se conserva.",

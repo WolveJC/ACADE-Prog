@@ -13,7 +13,6 @@ intermediario entre el navegador del usuario y las 3 APIs externas
    llamadas, para proteger la cuota gratuita de las 3 APIs.
 """
 
-import io
 import os
 import re
 from urllib.parse import urlparse

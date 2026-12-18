@@ -143,9 +143,7 @@ def validar_filas(
         lote = {"Fecha límite": fecha, "Cantidad": enteros["Cantidad"]}
         grupo = grupos.get(codigo)
         if grupo is None:
-            grupos[codigo] = {
-                "nombre": nombre, "tiempo": tiempo, "lotes": [lote], "fila": numero
-                }
+            grupos[codigo] = {"nombre": nombre, "tiempo": tiempo, "lotes": [lote], "fila": numero}
             continue
 
         conflictos = []
@@ -154,8 +152,7 @@ def validar_filas(
                 f"el nombre '{nombre}' no coincide con '{grupo['nombre']}' (fila {grupo['fila']})"
             )
         if tiempo != grupo["tiempo"]:
-            conflictos.append(f"el tiempo de entrega no coincide "
-            f"con el de la fila {grupo['fila']}")
+            conflictos.append(f"el tiempo de entrega no coincide con el de la fila {grupo['fila']}")
         if conflictos:
             errores.append(
                 f"{prefijo} el código '{codigo}' está repetido (varias filas con el mismo código "
@@ -199,9 +196,7 @@ def leer_tabla_csv(contenido: bytes) -> pd.DataFrame:
     except EmptyDataError:
         raise InventarioError(["El archivo CSV está vacío."]) from None
     except ParserError as exc:
-        raise InventarioError(
-            ["Error al procesar el archivo CSV. Verifique el formato."]
-            ) from exc
+        raise InventarioError(["Error al procesar el archivo CSV. Verifique el formato."]) from exc
 
     df.columns = [str(c).strip() for c in df.columns]
     return df
@@ -343,7 +338,7 @@ def parsear_recepcion(
                 continue
             if fecha < fecha_recepcion.isoformat():
                 errores.append(
-                    f"Producto {codigo}: la fecha límite del lote" 
+                    f"Producto {codigo}: la fecha límite del lote"
                     " no puede ser anterior a la recepción."
                 )
                 continue
@@ -366,12 +361,8 @@ def aplicar_recepcion(
         codigo = str(producto["Código"])
         if codigo in recibidos:
             fecha = fechas.get(codigo, "")
-            producto = _lotes.agregar_lote(
-                producto, 
-                fecha, 
-                recibidos[codigo]
-                )
-            mensaje = f"Recibidos {recibidos[codigo]} {producto['Nombre']}." 
+            producto = _lotes.agregar_lote(producto, fecha, recibidos[codigo])
+            mensaje = f"Recibidos {recibidos[codigo]} {producto['Nombre']}."
             f"Nuevo stock: {producto['Cantidad']}."
             mensaje += (
                 f" Lote con fecha límite {fecha}." if fecha else " Lote sin fecha de caducidad."
@@ -461,7 +452,7 @@ def aplicar_merma(
             errores.append(f"Producto {codigo}{etiqueta}: ese lote no existe.")
         elif cantidad > existencias[fecha]:
             errores.append(
-                f"Producto {codigo}{etiqueta}: no se pueden" 
+                f"Producto {codigo}{etiqueta}: no se pueden"
                 f" descartar {cantidad} (hay {existencias[fecha]})."
             )
     if errores:
@@ -476,7 +467,7 @@ def aplicar_merma(
                 producto = _lotes.quitar_de_lote(producto, fecha, cantidad)
                 origen = f" del lote {fecha}" if fecha else " del lote sin fecha"
                 mensajes.append(
-                    f"Descartados {cantidad} {producto['Nombre']}{origen}." 
+                    f"Descartados {cantidad} {producto['Nombre']}{origen}."
                     f"Nuevo stock: {producto['Cantidad']}."
                 )
         actualizados.append(producto)

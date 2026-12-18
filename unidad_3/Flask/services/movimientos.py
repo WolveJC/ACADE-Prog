@@ -181,7 +181,7 @@ def validar_movimientos(
 def desde_csv_bytes(
     contenido: bytes, codigos_validos: Iterable[str], hoy: datetime.date
 ) -> List[Movimiento]:
-    """ Lee un CSV de historial (columnas fecha, codigo, cantidad) """
+    """Lee un CSV de historial (columnas fecha, codigo, cantidad)"""
     df = leer_tabla_csv(contenido)
     faltantes = [c for c in COLUMNAS_MOV_OBLIGATORIAS if c not in df.columns]
     if faltantes:

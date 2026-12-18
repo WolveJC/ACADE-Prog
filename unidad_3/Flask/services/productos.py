@@ -152,7 +152,7 @@ def editar_producto(
     El código no cambia (es lo que enlaza el producto con su historial).
     """
     indice = _buscar(productos, codigo)
-    # Se valida el nombre y el tiempo de entrega con las reglas de siempre; 
+    # Se valida el nombre y el tiempo de entrega con las reglas de siempre;
     # el stock va en los lotes.
     base = _validar_uno({**fila, "Código": codigo, "Cantidad": "0", "Fecha límite": ""})
     producto = _lotes.construir_producto(

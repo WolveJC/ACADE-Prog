@@ -3,6 +3,7 @@
 import datetime
 import threading
 from typing import Any, Dict, List, Optional, Tuple
+from urllib.parse import urlparse
 
 from flask import current_app, flash, jsonify, redirect, request, session, url_for
 from services import alertas as servicio_alertas
@@ -58,7 +59,7 @@ def _descartar_vencidos(inv_id: str, productos: List[Producto]) -> List[Producto
         return productos  # lo habitual: nada que hacer, sin bloqueo ni escrituras
 
     with _BLOQUEO_DESCARTE:
-        # Se vuelve a leer: 
+        # Se vuelve a leer:
         # otra petición pudo haberlo descartado mientras se esperaba el bloqueo.
         productos = almacen().cargar(inv_id) or productos
         nuevos, descartes = servicio_lotes.descartar_vencidos(productos, hoy)
@@ -173,6 +174,20 @@ def quiere_json() -> bool:
     )
 
 
+def _destino_seguro(destino: Optional[str]) -> str:
+    """Permite solo rutas relativas internas seguras; si no, vuelve a la ruta base."""
+    fallback = url_for("inventario.upload_csv")
+    if not destino:
+        return fallback
+    candidato = destino.strip().replace("\\", "/")
+    if not candidato.startswith("/") or candidato.startswith("//"):
+        return fallback
+    parsed = urlparse(candidato)
+    if parsed.scheme or parsed.netloc:
+        return fallback
+    return candidato
+
+
 def responder(
     mensaje: str,
     estado: int = 200,
@@ -183,10 +198,10 @@ def responder(
     """
     Respuesta coherente para clientes JS y navegadores sin JS.
 
-    - Cliente JS: JSON {"message": ..., **extra} con el código de estado real.
-    - Sin JS: mensaje flash (se muestra como toast) y redirección a `destino`.
+- Cliente JS: JSON {"message": ..., **extra} con el código de estado real.
+- Sin JS: mensaje flash (se muestra como toast) y redirección a `destino`.
     """
     if quiere_json():
         return jsonify({"message": mensaje, **extra}), estado
     flash(mensaje, categoria or ("error" if estado >= 400 else "success"))
-    return redirect(destino or request.url)
+    return redirect(_destino_seguro(destino))

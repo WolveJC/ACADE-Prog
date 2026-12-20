@@ -48,7 +48,7 @@ def upload_csv():
             f" y {len(sin_fecha) - 3} más" if len(sin_fecha) > 3 else ""
         )
         mensaje += (
-            f" Atención: falta la fecha de caducidad de"
+            f" Atención: falta la fecha de caducidad de "
             f"{len(sin_fecha)} producto(s) ({mostrados}). "
             "Se cargaron igualmente, pero el sistema te lo seguirá avisando."
         )

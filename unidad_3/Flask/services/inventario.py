@@ -362,8 +362,8 @@ def aplicar_recepcion(
         if codigo in recibidos:
             fecha = fechas.get(codigo, "")
             producto = _lotes.agregar_lote(producto, fecha, recibidos[codigo])
-            mensaje = f"Recibidos {recibidos[codigo]} {producto['Nombre']}."
-            f"Nuevo stock: {producto['Cantidad']}."
+            mensaje = (f"Recibidos {recibidos[codigo]} {producto['Nombre']}. "
+            f"Nuevo stock: {producto['Cantidad']}.")
             mensaje += (
                 f" Lote con fecha límite {fecha}." if fecha else " Lote sin fecha de caducidad."
             )
@@ -467,7 +467,7 @@ def aplicar_merma(
                 producto = _lotes.quitar_de_lote(producto, fecha, cantidad)
                 origen = f" del lote {fecha}" if fecha else " del lote sin fecha"
                 mensajes.append(
-                    f"Descartados {cantidad} {producto['Nombre']}{origen}."
+                    f"Descartados {cantidad} {producto['Nombre']}{origen}. "
                     f"Nuevo stock: {producto['Cantidad']}."
                 )
         actualizados.append(producto)

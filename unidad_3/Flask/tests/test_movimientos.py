@@ -161,8 +161,11 @@ def test_limpieza_y_eliminacion_incluyen_el_historial(tmp_path):
 
 
 # ------------------------------------------------------------------------ rutas
-INV = "Código,Nombre,Cantidad,Tiempo entrega(Días),Fecha límite"
-"\n1,Manzana,20,2,2099-01-01\n2,Banana,5,2,2099-01-01\n"
+INV = (
+    "Código,Nombre,Cantidad,Tiempo entrega(Días),Fecha límite\n"
+    "1,Manzana,20,2,2099-01-01\n"
+    "2,Banana,5,2,2099-01-01\n"
+)
 
 
 @pytest.fixture
@@ -218,6 +221,7 @@ def test_pedido_imposible_no_registra_movimientos(con_inventario):
 
 def test_el_historial_sobrevive_a_subir_otro_csv_y_la_cookie_es_duradera(client, app):
     r = subir(client, INV)
+    assert r.status_code == 200, r.get_data(as_text=True)
     assert "Expires=" in r.headers["Set-Cookie"]  # sesión permanente, no de pestaña
     retirar(client)
     subir(client, INV.replace("Manzana", "Pera"))  # cargar otro inventario

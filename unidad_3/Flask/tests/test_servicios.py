@@ -28,8 +28,10 @@ def test_csv_ignora_columnas_extra_y_acepta_punto_y_coma_y_latin1():
 
 
 def test_csv_antiguo_con_columna_demanda_sigue_cargando_pero_se_descarta():
-    texto = "Código,Nombre,Cantidad,Demanda,Tiempo entrega(Días),Fecha límite"
-    "\n1,Manzana,15,8,3,2025-04-28\n"
+    texto = (
+        "Código,Nombre,Cantidad,Demanda,Tiempo entrega(Días),Fecha límite\n"
+        "1,Manzana,15,8,3,2025-04-28\n"
+    )
     productos = inv.desde_csv_bytes(texto.encode("utf-8"))
     assert list(productos[0].keys()) == inv.COLUMNAS + ["Lotes"] and "Demanda" not in productos[0]
 

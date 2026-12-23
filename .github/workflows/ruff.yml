@@ -14,7 +14,7 @@ jobs:
 
     strategy:
       matrix:
-        python-version: [ "3.12", "3.14" ]
+        python-version: [ "3.10", "3.12", "3.14" ]
 
     steps:
       - name: Checkout del código
@@ -23,7 +23,7 @@ jobs:
           ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Configurar Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 

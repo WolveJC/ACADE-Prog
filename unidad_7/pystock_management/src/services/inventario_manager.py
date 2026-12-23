@@ -1,4 +1,3 @@
-# pylint: disable=R0801
 """
 Servicio de Gestión de Inventario.
 Define la clase Inventario, que maneja la colección de objetos Producto

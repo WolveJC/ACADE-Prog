@@ -224,8 +224,8 @@ def proxy_imagen():
     try:
         with requests.get(target_url, timeout=10, allow_redirects=False, stream=True) as resp:
             resp.raise_for_status()
-
-            content_type = resp.headers.get("Content-Type", "image/jpeg").split(";")[0].strip().lower()
+            raw_content_type = resp.headers.get("Content-Type", "image/jpeg")
+             content_type = raw_content_type.split(";")[0].strip().lower()
             if content_type not in ALLOWED_IMAGE_CONTENT_TYPES:
                 return jsonify({"error": "Tipo de contenido no permitido."}), 415
 

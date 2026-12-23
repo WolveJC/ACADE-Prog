@@ -1,119 +1,150 @@
+#include <array>
 #include <iostream>
+#include <limits>
 #include <string>
+#include <string_view>
 
 using namespace std;
 
-struct Productos {
-    string nomp;
-    int cod;
-    float pre;
-    int exis;
+inline constexpr size_t kNumProductos = 3;
+inline constexpr size_t kNombreCap = 45;
+
+struct Producto {
+    string nombre;
+    int codigo{};
+    double precio{};
+    int existencia{};
 };
 
 struct Persona {
-    char nom[45];
-    char ape[45];
-    int cedula;
-    int tel;
-    double credito;
+    char nom[kNombreCap]{};
+    char ape[kNombreCap]{};
+    string cedula;
+    string tel;
+    double credito{};
 };
 
+namespace {
+
+void limpiar_entrada() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+template <typename T>
+bool leer_valor(string_view prompt, T& destino) {
+    while (true) {
+        cout << prompt;
+        if (cin >> destino) {
+            return true;
+        }
+        if (cin.eof()) {
+            return false;
+        }
+        cout << "Entrada invalida. Intente de nuevo.\n";
+        limpiar_entrada();
+    }
+}
+
+template <size_t N>
+bool leer_buffer_fijo(string_view prompt, char (&destino)[N]) {
+    while (true) {
+        cout << prompt;
+        cin.width(static_cast<streamsize>(N));
+        if (cin >> destino) {
+            destino[N - 1] = '\0';
+            limpiar_entrada();
+            return true;
+        }
+        if (cin.eof()) {
+            return false;
+        }
+        cout << "Entrada invalida. Intente de nuevo.\n";
+        limpiar_entrada();
+    }
+}
+
+} // namespace
+
 int main() {
-    int cant;
-    int op = 0;
+    array<Producto, kNumProductos> merca{};
 
-    // Arreglo de tamaño 4 para usar los índices 1, 2 y 3 de forma segura
-    Productos merca[4]; 
-
-    // 1. Registro inicial de los 3 productos
-    for (int i = 1; i <= 3; i++) {
-        cout << "--- Producto " << i << " ---" << endl;
-        cout << "Nombre del producto: ";
-        cin >> merca[i].nomp;
-        
-        cout << "Codigo del producto: ";
-        cin >> merca[i].cod;
-        
-        cout << "Precio del producto: ";
-        cin >> merca[i].pre;
-        
-        cout << "Existencia inicial: ";
-        cin >> merca[i].exis;
-        cout << endl;
+    for (size_t i = 0; i < merca.size(); ++i) {
+        cout << "--- Producto " << (i + 1) << " ---\n";
+        if (!leer_valor("Nombre del producto: ", merca[i].nombre) ||
+            !leer_valor("Codigo del producto: ", merca[i].codigo) ||
+            !leer_valor("Precio del producto: ", merca[i].precio) ||
+            !leer_valor("Existencia inicial: ", merca[i].existencia)) {
+            return 1;
+        }
+        cout << '\n';
     }
 
-    // 2. Registro inicial del cliente
-    Persona cliente;
-    cout << "--- Datos del Cliente ---" << endl;
-    cout << "Nombre de la persona: ";
-    cin >> cliente.nom;
-    cout << "Apellido de la persona: ";
-    cin >> cliente.ape;
-    cout << "Cedula de la persona: ";
-    cin >> cliente.cedula;
-    cout << "Telefono de la persona: ";
-    cin >> cliente.tel;
-    cout << "Credito disponible de la persona: ";
-    cin >> cliente.credito;
-    cout << endl;
+    Persona cliente{};
+    cout << "--- Datos del Cliente ---\n";
+    if (!leer_buffer_fijo("Nombre de la persona: ", cliente.nom) ||
+        !leer_buffer_fijo("Apellido de la persona: ", cliente.ape) ||
+        !leer_valor("Cedula de la persona: ", cliente.cedula) ||
+        !leer_valor("Telefono de la persona: ", cliente.tel) ||
+        !leer_valor("Credito disponible de la persona: ", cliente.credito)) {
+        return 1;
+    }
+    cout << '\n';
 
-    // 3. Ciclo principal del sistema (Menú interactivo)
+    int op = 0;
     while (op != 4) {
-        cout << "\n===========================" << endl;
-        cout << "BIENVENIDO - MENU PRINCIPAL" << endl;
-        cout << "Credito disponible: " << cliente.credito << endl;
-        cout << "Elige una opcion de producto:" << endl;
-        cout << "1. " << merca[1].nomp << " | Precio: " << merca[1].pre << " | Stock: " << merca[1].exis << endl;
-        cout << "2. " << merca[2].nomp << " | Precio: " << merca[2].pre << " | Stock: " << merca[2].exis << endl;
-        cout << "3. " << merca[3].nomp << " | Precio: " << merca[3].pre << " | Stock: " << merca[3].exis << endl;
-        cout << "4. Salir del sistema" << endl;
-        cout << "Opcion: ";
-        cin >> op;
+        cout << "\n===========================\n"
+             << "BIENVENIDO - MENU PRINCIPAL\n"
+             << "Credito disponible: " << cliente.credito << '\n'
+             << "Elige una opcion de producto:\n";
 
-        if (op >= 1 && op <= 3) {
-            int idx = op; // Índice del producto seleccionado
-            
-            cout << "\n--- Producto Seleccionado: " << merca[idx].nomp << " ---" << endl;
-            cout << "Disponibles en stock: " << merca[idx].exis << endl; 
-            cout << "Precio unitario: " << merca[idx].pre << endl;
-            cout << "¿Cuanto desea adquirir? (Ingrese 0 para cancelar y volver al menu): ";
-            cin >> cant;
+        for (size_t i = 0; i < merca.size(); ++i) {
+            cout << (i + 1) << ". " << merca[i].nombre
+                 << " | Precio: " << merca[i].precio
+                 << " | Stock: " << merca[i].existencia << '\n';
+        }
+        cout << "4. Salir del sistema\n";
 
-            // Si el usuario introduce 0, cancela y regresa al menú
+        if (!leer_valor("Opcion: ", op)) {
+            return 1;
+        }
+
+        if (op >= 1 && op <= static_cast<int>(kNumProductos)) {
+            const size_t idx = static_cast<size_t>(op - 1);
+            auto& prod = merca[idx];
+
+            cout << "\n--- Producto Seleccionado: " << prod.nombre << " ---\n"
+                 << "Disponibles en stock: " << prod.existencia << '\n'
+                 << "Precio unitario: " << prod.precio << '\n';
+
+            int cant = 0;
+            if (!leer_valor("¿Cuanto desea adquirir? (Ingrese 0 para cancelar y volver al menu): ", cant)) {
+                return 1;
+            }
+
             if (cant == 0) {
-                cout << "Operacion cancelada. Regresando al menu..." << endl;
-            } 
-            else if (cant < 0) {
-                cout << "Error: No puede ingresar cantidades negativas." << endl;
-            } 
-            else {
-                double total = cant * merca[idx].pre;
-
-                // Validar existencias
-                if (cant > merca[idx].exis) {
-                    cout << "¡Error! No hay suficiente existencia. Stock actual: " << merca[idx].exis << endl;
-                }
-                // Validar crédito
-                else if (total > cliente.credito) {
-                    cout << "¡Error! El cliente no posee suficiente crédito." << endl;
-                    cout << "Total de la compra: " << total << " | Crédito disponible: " << cliente.credito << endl;
-                } 
-                // Transacción exitosa
-                else {
-                    merca[idx].exis -= cant;
+                cout << "Operacion cancelada. Regresando al menu...\n";
+            } else if (cant < 0) {
+                cout << "Error: No puede ingresar cantidades negativas.\n";
+            } else {
+                const double total = static_cast<double>(cant) * prod.precio;
+                if (cant > prod.existencia) {
+                    cout << "¡Error! No hay suficiente existencia. Stock actual: " << prod.existencia << '\n';
+                } else if (total > cliente.credito) {
+                    cout << "¡Error! El cliente no posee suficiente crédito.\n"
+                         << "Total de la compra: " << total << " | Crédito disponible: " << cliente.credito << '\n';
+                } else {
+                    prod.existencia -= cant;
                     cliente.credito -= total;
-
-                    cout << "\n¡Compra realizada con exito!" << endl;
-                    cout << "Se descontaron " << total << " de credito." << endl;
-                    cout << "Nuevo credito restante: " << cliente.credito << endl;
+                    cout << "\n¡Compra realizada con exito!\n"
+                         << "Se descontaron " << total << " de credito.\n"
+                         << "Nuevo credito restante: " << cliente.credito << '\n';
                 }
             }
-        } 
-        else if (op == 4) {
-            cout << "\nSaliendo del sistema. ¡Gracias por usar el programa!" << endl;
-        } 
-        else {
-            cout << "\nOpcion invalida. Intente de nuevo." << endl;
+        } else if (op == 4) {
+            cout << "\nSaliendo del sistema. ¡Gracias por usar el programa!\n";
+        } else {
+            cout << "\nOpcion invalida. Intente de nuevo.\n";
         }
     }
 

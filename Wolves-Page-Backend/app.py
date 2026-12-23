@@ -196,35 +196,53 @@ def post_nutricion():
 # ===================================================================
 # Endpoint 4: Proxy de imagenes (evita bloqueos CORP / CORS)
 # ===================================================================
+SAFE_MEDIA_PATH_RE = re.compile(r"^/images/media/[A-Za-z0-9._/-]+$")
+
+
 @app.route("/api/proxy-imagen", methods=["GET"])
 @limiter.limit("60 per minute")
 def proxy_imagen():
     image_url = (request.args.get("url") or "").strip()
     parsed = urlparse(image_url)
 
-    # Validacion estricta de origen por seguridad (SSRF protection)
+    path = parsed.path
     if (
         not image_url
         or parsed.scheme != "https"
         or parsed.hostname not in ALLOWED_IMAGE_HOSTS
         or parsed.username is not None
         or parsed.password is not None
-        or not parsed.path.startswith("/images/media/")
+        or ".." in path
+        or not SAFE_MEDIA_PATH_RE.match(path)
     ):
         return jsonify({"error": "Origen de imagen no permitido."}), 400
 
-    # Reconstruir la URL desde componentes validados para cortar el taint de CodeQL
-    safe_url = f"https://www.themealdb.com{parsed.path}"
+    # Tomar solo el nombre de archivo o subruta limpia tras /images/media/
+    media_rel = path.removeprefix("/images/media/")
+    base_url = "https://www.themealdb.com/images/media/"
+    target_url = f"{base_url}{media_rel}"
 
     try:
-        resp = requests.get(safe_url, timeout=10, allow_redirects=False)
-        resp.raise_for_status()
+        with requests.get(target_url, timeout=10, allow_redirects=False, stream=True) as resp:
+            resp.raise_for_status()
+            raw_content_type = resp.headers.get("Content-Type", "image/jpeg")
+            content_type = raw_content_type.split(";")[0].strip().lower()
+            if content_type not in ALLOWED_IMAGE_CONTENT_TYPES:
+                return jsonify({"error": "Tipo de contenido no permitido."}), 415
 
-        content_type = resp.headers.get("Content-Type", "image/jpeg").split(";")[0].strip()
-        if content_type not in ALLOWED_IMAGE_CONTENT_TYPES:
-            return jsonify({"error": "Tipo de contenido no permitido."}), 415
+            max_bytes = 5 * 1024 * 1024  # 5 MB
+            chunks = []
+            total = 0
+            for chunk in resp.iter_content(chunk_size=65536):
+                if not chunk:
+                    continue
+                total += len(chunk)
+                if total > max_bytes:
+                    return jsonify({"error": "Imagen demasiado grande."}), 413
+                chunks.append(chunk)
 
-        # Inyectamos cabeceras explicitas para evitar el bloqueo CORP/CORS del navegador
+            body = b"".join(chunks)
+
         headers = {
             "X-Content-Type-Options": "nosniff",
             "Cross-Origin-Resource-Policy": "cross-origin",
@@ -236,7 +254,7 @@ def proxy_imagen():
             headers["Access-Control-Allow-Origin"] = origin
             headers["Vary"] = "Origin"
 
-        return Response(resp.content, status=200, mimetype=content_type, headers=headers)
+        return Response(body, status=200, mimetype=content_type, headers=headers)
     except requests.RequestException:
         return jsonify({"error": "No se pudo obtener la imagen."}), 502
 

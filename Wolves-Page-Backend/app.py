@@ -198,6 +198,7 @@ def post_nutricion():
 # ===================================================================
 SAFE_MEDIA_PATH_RE = re.compile(r"^/images/media/[A-Za-z0-9._/-]+$")
 
+
 @app.route("/api/proxy-imagen", methods=["GET"])
 @limiter.limit("60 per minute")
 def proxy_imagen():

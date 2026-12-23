@@ -62,12 +62,8 @@ def pedir_stock():
         fecha = parsear_fecha(request.form.get("fecha_movimiento", ""), hoy)
         evento = a_booleano(request.form.get("es_evento", ""))
     except ValueError:
-        current_app.logger.warning(
-            "Fecha o evento inválido en /pedir_stock", exc_info=True
-        )
-        return jsonify(
-            {"message": "Fecha de movimiento o indicador de evento inválido."}
-        ), 400
+        current_app.logger.warning("Fecha o evento inválido en /pedir_stock", exc_info=True)
+        return jsonify({"message": "Fecha de movimiento o indicador de evento inválido."}), 400
 
     aplicados = logica.pedidos_aplicables(productos, pedido)
     nuevos, mensajes, hubo_cambios = logica.aplicar_pedido_stock(productos, pedido)

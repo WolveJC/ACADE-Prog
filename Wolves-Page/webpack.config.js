@@ -41,6 +41,12 @@ module.exports = {
         test: /pdf\.worker\.min\.mjs$/, // worker de PDF.js
         type: "asset/resource",
       },
+      {
+        test: /\.m?js$/,
+        resolve: {
+          fullySpecified: false,
+        },
+      },
     ],
   },
   resolve: {

@@ -7,7 +7,7 @@ intermediario entre el navegador del usuario y las 3 APIs externas
 
 1. Esconder las API keys (antes vivian hardcodeadas en el codigo del
    cliente -- CafePage.jsx y TriviaWidget.jsx -- visibles para cualquiera).
-2. Evitar el CORS que bloqueaba las llamadas directas desde el navegador
+2. Evitar el CORS que bloqueaba las llamadas directas desde el navegadora
    (servidor-a-servidor no tiene esa restriccion).
 3. Limitar cuantas veces un mismo visitante puede disparar estas
    llamadas, para proteger la cuota gratuita de las 3 APIs.
@@ -15,27 +15,34 @@ intermediario entre el navegador del usuario y las 3 APIs externas
 
 import os
 import re
+from urllib.parse import urlparse
 
+import requests
 from dotenv import load_dotenv
-from flask import Flask, request, jsonify
+from flask import Flask, Response, jsonify, request
 from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
-import requests
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 load_dotenv()  # Lee el archivo .env en desarrollo local
 
 app = Flask(__name__)
 
+# Confia en 1 salto de proxy inverso (Railway/Render/Vercel) para que
+# get_remote_address lea la IP real del cliente sin depender de cabeceras
+# arbitrarias sin filtrar. Ajusta x_for si hay mas proxies delante.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+
 # -----------------------------------------------------------------
 # CORS: solo el dominio real del frontend puede llamar a esta API.
 # En local, FRONTEND_ORIGIN apunta a localhost:3000 (tu npm start).
 # -----------------------------------------------------------------
-FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:3000,https://dev-wolvespage.vercel.app")
+FRONTEND_ORIGIN = os.environ.get(
+    "FRONTEND_ORIGIN", "http://localhost:3000,https://dev-wolvespage.vercel.app"
+)
 ALLOWED_ORIGINS = [
-   origin.strip().rstrip("/")
-   for origin in FRONTEND_ORIGIN.split(",") 
-   if origin.strip()
+    origin.strip().rstrip("/") for origin in FRONTEND_ORIGIN.split(",") if origin.strip()
 ]
 CORS(app, resources={r"/api/*": {"origins": ALLOWED_ORIGINS}})
 
@@ -59,6 +66,9 @@ SPOONACULAR_API_KEY = os.environ.get("SPOONACULAR_API_KEY")
 RAPIDAPI_KEY = os.environ.get("RAPIDAPI_KEY")
 RAPIDAPI_HOST = "edamam-edamam-nutrition-analysis.p.rapidapi.com"
 
+ALLOWED_IMAGE_HOSTS = {"www.themealdb.com"}
+ALLOWED_IMAGE_CONTENT_TYPES = {"image/jpeg", "image/png", "image/webp"}
+
 # Cuantas veces puede llamar la MISMA IP a cada endpoint, y en que
 # ventana de tiempo. Ajusta esto a lo que realmente necesites.
 QUOTA_LIMIT = "1 per day"
@@ -72,9 +82,7 @@ QUOTA_LIMIT = "1 per day"
 @limiter.limit(QUOTA_LIMIT)
 def get_receta():
     try:
-        resp = requests.get(
-            "https://www.themealdb.com/api/json/v1/1/random.php", timeout=10
-        )
+        resp = requests.get("https://www.themealdb.com/api/json/v1/1/random.php", timeout=10)
         resp.raise_for_status()
         return jsonify(resp.json())
     except requests.RequestException:
@@ -182,9 +190,8 @@ def post_nutricion():
         resp.raise_for_status()
         return jsonify(resp.json())
     except requests.RequestException:
-        return jsonify(
-            {"error": "El servicio de nutrición falló. Intenta más tarde."}
-        ), 502
+        return jsonify({"error": "El servicio de nutrición falló. Intenta más tarde."}), 502
+
 
 # ===================================================================
 # Endpoint 4: Proxy de imagenes (evita bloqueos CORP / CORS)
@@ -192,29 +199,47 @@ def post_nutricion():
 @app.route("/api/proxy-imagen", methods=["GET"])
 @limiter.limit("60 per minute")
 def proxy_imagen():
-    image_url = request.args.get("url")
+    image_url = (request.args.get("url") or "").strip()
+    parsed = urlparse(image_url)
 
-    # Validacion basica de origen por seguridad (SSRF protection)
-    if not image_url or not image_url.startswith("https://www.themealdb.com/"):
+    # Validacion estricta de origen por seguridad (SSRF protection)
+    if (
+        not image_url
+        or parsed.scheme != "https"
+        or parsed.hostname not in ALLOWED_IMAGE_HOSTS
+        or parsed.username is not None
+        or parsed.password is not None
+        or not parsed.path.startswith("/images/media/")
+    ):
         return jsonify({"error": "Origen de imagen no permitido."}), 400
 
+    # Reconstruir la URL desde componentes validados para cortar el taint de CodeQL
+    safe_url = f"https://www.themealdb.com{parsed.path}"
+
     try:
-        resp = requests.get(image_url, timeout=10)
+        resp = requests.get(safe_url, timeout=10, allow_redirects=False)
         resp.raise_for_status()
-        
-        content_type = resp.headers.get("Content-Type", "image/jpeg")
-        
+
+        content_type = resp.headers.get("Content-Type", "image/jpeg").split(";")[0].strip()
+        if content_type not in ALLOWED_IMAGE_CONTENT_TYPES:
+            return jsonify({"error": "Tipo de contenido no permitido."}), 415
+
         # Inyectamos cabeceras explicitas para evitar el bloqueo CORP/CORS del navegador
         headers = {
-            "Content-Type": content_type,
-            "Access-Control-Allow-Origin": "*",
+            "X-Content-Type-Options": "nosniff",
             "Cross-Origin-Resource-Policy": "cross-origin",
-            "Cache-Control": "public, max-age=86400"  # Opcional: Cache por 1 dia para acelerar la app
+            # Opcional: Cache por 1 dia para acelerar la app
+            "Cache-Control": "public, max-age=86400",
         }
-        
-        return resp.content, 200, headers
+        origin = request.headers.get("Origin", "").rstrip("/")
+        if origin in ALLOWED_ORIGINS:
+            headers["Access-Control-Allow-Origin"] = origin
+            headers["Vary"] = "Origin"
+
+        return Response(resp.content, status=200, mimetype=content_type, headers=headers)
     except requests.RequestException:
         return jsonify({"error": "No se pudo obtener la imagen."}), 502
+
 
 # ===================================================================
 # Ruta de salud, util para que Render/Railway confirmen que el
@@ -229,4 +254,5 @@ if __name__ == "__main__":
     # Solo para desarrollo local. En produccion, Render/Railway
     # arrancan el servidor con gunicorn (ver README.md).
     port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host="0.0.0.0", port=port)
+    debug = os.environ.get("FLASK_DEBUG", "").lower() in {"1", "true", "yes"}
+    app.run(debug=debug, host="0.0.0.0", port=port)

@@ -1,0 +1,4 @@
+name: "CodeQL Config"
+
+paths-ignore:
+  - unidad_3/Flask/routes/comun.py

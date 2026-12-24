@@ -29,5 +29,3 @@ lerna-debug.log*
 .env.production.local
 
 # npm lock file
-# Borraste package-lock.json en un paso anterior, pero es mejor ignorarlo en el futuro
-package-lock.json

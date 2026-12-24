@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/TextLayer.css";
 import {
   FaChevronLeft,
   FaChevronRight,
@@ -8,8 +9,10 @@ import {
   FaDownload,
 } from "react-icons/fa";
 
-import workerSrc from "pdfjs-dist/build/pdf.worker.min.js";
-pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
+pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+  "pdfjs-dist/build/pdf.worker.min.mjs",
+  import.meta.url
+).toString();
 
 const DOCUMENT_PATH = "/docs/doc_proj.pdf";
 
@@ -88,6 +91,7 @@ const ProjectDocumentationViewer = () => {
       <Document
         file={DOCUMENT_PATH}
         onLoadSuccess={onDocumentLoadSuccess}
+        options={{ isEvalSupported: false }}
         loading={
           <p className="text-center font-bold animate-pulse p-10 mx-auto">
             Cargando Reporte...
@@ -113,7 +117,6 @@ const ProjectDocumentationViewer = () => {
               width={pageWidth}
               renderAnnotationLayer={false}
               renderTextLayer={true}
-              renderMode="svg"
             />
           </div>
         </div>

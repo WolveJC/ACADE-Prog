@@ -1,0 +1,27 @@
+import { NutrientItem } from "../models/portfolio.models";
+
+export const NUTRITION_DATA: NutrientItem[] = [
+  { name: "Calorías", key: "Calorías", unit: "kcal", iconColor: "text-red-500", barColor: "bg-red-400", symbol: "🔥" },
+  { name: "Proteínas", key: "Proteínas", unit: "g", iconColor: "text-yellow-600", barColor: "bg-yellow-400", symbol: "🍗" },
+  { name: "Carbohidratos", key: "Carbohidratos", unit: "g", iconColor: "text-orange-500", barColor: "bg-orange-400", symbol: "🍞" },
+  { name: "Grasas Totales", key: "GrasasTotales", unit: "g", iconColor: "text-blue-500", barColor: "bg-blue-400", symbol: "💧" },
+  { name: "Grasas Saturadas", key: "GrasasSaturadas", unit: "g", iconColor: "text-purple-500", barColor: "bg-purple-400", symbol: "🧈" },
+  { name: "Grasas Monoinsaturadas", key: "GrasasMonoinsaturadas", unit: "g", iconColor: "text-green-600", barColor: "bg-green-400", symbol: "🫒" },
+  { name: "Grasas Poliinsaturadas", key: "GrasasPoliinsaturadas", unit: "g", iconColor: "text-yellow-500", barColor: "bg-yellow-300", symbol: "🌻" },
+  { name: "Fibra", key: "Fibra", unit: "g", iconColor: "text-green-500", barColor: "bg-green-300", symbol: "🌿" },
+  { name: "Azúcares", key: "Azúcares", unit: "g", iconColor: "text-pink-500", barColor: "bg-pink-300", symbol: "🍬" },
+  { name: "Sodio", key: "Sodio", unit: "mg", iconColor: "text-gray-400", barColor: "bg-gray-400", symbol: "🧂" },
+  { name: "Colesterol", key: "Colesterol", unit: "mg", iconColor: "text-red-600", barColor: "bg-red-300", symbol: "❤️" },
+  { name: "Fósforo", key: "Fósforo", unit: "mg", iconColor: "text-blue-600", barColor: "bg-blue-300", symbol: "🐟" },
+  { name: "Calcio", key: "Calcio", unit: "mg", iconColor: "text-indigo-500", barColor: "bg-indigo-300", symbol: "🥛" },
+  { name: "Hierro", key: "Hierro", unit: "mg", iconColor: "text-red-400", barColor: "bg-red-200", symbol: "Fe" },
+  { name: "Magnesio", key: "Magnesio", unit: "mg", iconColor: "text-purple-400", barColor: "bg-purple-200", symbol: "Mg" },
+  { name: "Potasio", key: "Potasio", unit: "mg", iconColor: "text-yellow-400", barColor: "bg-yellow-200", symbol: "K" },
+  { name: "Zinc", key: "Zinc", unit: "mg", iconColor: "text-gray-300", barColor: "bg-gray-300", symbol: "Zn" },
+  { name: "Vitamina A", key: "VitaminaA", unit: "µg", iconColor: "text-orange-500", barColor: "bg-orange-300", symbol: "🥕" },
+  { name: "Vitamina C", key: "VitaminaC", unit: "mg", iconColor: "text-green-500", barColor: "bg-green-200", symbol: "🍋" },
+  { name: "Vitamina D", key: "VitaminaD", unit: "µg", iconColor: "text-yellow-500", barColor: "bg-yellow-200", symbol: "☀️" },
+  { name: "Vitamina E", key: "VitaminaE", unit: "mg", iconColor: "text-pink-400", barColor: "bg-pink-200", symbol: "E" },
+  { name: "Vitamina K", key: "VitaminaK", unit: "µg", iconColor: "text-green-700", barColor: "bg-green-400", symbol: "K1" },
+  { name: "Complejo B", key: "ComplejoB", unit: "mg", iconColor: "text-blue-400", barColor: "bg-blue-200", symbol: "B" },
+];

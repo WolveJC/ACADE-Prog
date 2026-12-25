@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-start: #1b4d3e;
+  --color-forest-mid: #4b3621;
+  --color-forest-end: #2c2016;
+  --color-cafe-oscuro: #4b3621;
+  --color-moca: #795548;
+  --color-leche-crema: #f5f5dc;
+  --color-pan-tostado: #eedcb3;
+  --color-bosque-verde: #385635;
+}
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif tracking-wide;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+app-root,
+app-root * {
+  cursor: none !important;
+}
+
+.cursor-none,
+.leaf-trigger,
+.flower-trigger,
+a,
+button {
+  cursor: none !important;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.libro-antiguo {
+  @apply bg-pan-tostado text-cafe-oscuro font-serif shadow-lg;
+  background-image: url("/textures/paper.webp");
+  background-size: cover;
+  background-repeat: repeat;
+}
+
+.page-flip {
+  transform-origin: center center;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.page-flip:hover {
+  transform: scale(1.01);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.45);
+}
+
+.pdf-texture {
+  position: relative;
+  box-shadow:
+    0 0 35px rgba(0, 0, 0, 0.45),
+    inset 0 -8px 20px rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+}
+
+.pdf-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/textures/paper.webp");
+  background-size: cover;
+  background-repeat: repeat;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+@keyframes overlayCafeIn {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes overlayCafeOut {
+  from {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes overlayBosqueIn {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes overlayBosqueOut {
+  from {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+.overlay-cafe-enter {
+  animation: overlayCafeIn 0.6s ease-out forwards;
+}
+
+.overlay-cafe-exit {
+  animation: overlayCafeOut 0.7s ease-in forwards;
+}
+
+.overlay-bosque-enter {
+  animation: overlayBosqueIn 0.65s ease-in forwards;
+}
+
+.overlay-bosque-exit {
+  animation: overlayBosqueOut 0.65s ease-out forwards;
+}

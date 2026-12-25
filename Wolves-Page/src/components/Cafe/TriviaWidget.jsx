@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 // Antes: la API key de Spoonacular vivía aquí mismo, en texto plano,
 // visible para cualquiera que abriera las DevTools. Ahora la key vive
 // solo en el servidor (Wolves-Page-Backend); el navegador nunca la ve.
-const BACKEND_URL = process.env.BACKEND_URL;
+const BACKEND_URL = process.env.VITE_BACKEND_URL;
 
 const TriviaWidget = () => {
     const [trivia, setTrivia] = useState('');

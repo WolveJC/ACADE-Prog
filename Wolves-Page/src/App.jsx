@@ -19,7 +19,7 @@ import ProjectDocumentationViewer from "./pages/ProjectDocumentationViewer.jsx";
 import TransitionOverlay from "./components/Layout/TransitionOverlay";
 
 // Componentes y Contextos
-import CustomCursor from "./components/Cursor/CustomCursor.js";
+import CustomCursor from "./components/Cursor/CustomCursor.jsx";
 import { CarouselProvider } from "./context/GlobalCarousel.jsx";
 import { TransitionProvider } from "./context/TransitionContext";
 

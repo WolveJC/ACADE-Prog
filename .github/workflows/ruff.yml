@@ -2,9 +2,9 @@ name: Ruff Lint Format & Test
 
 on:
   push:
-    branches: [ "dev" ]
+    branches: ["dev"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   test-and-lint:
@@ -14,13 +14,11 @@ jobs:
 
     strategy:
       matrix:
-        python-version: [ "3.10", "3.12", "3.14" ]
+        python-version: ["3.10", "3.12", "3.14"]
 
     steps:
       - name: Checkout del código
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref || github.ref_name }}
+        uses: actions/checkout@v7
 
       - name: Configurar Python ${{ matrix.python-version }}
         uses: actions/setup-python@v7
@@ -45,7 +43,7 @@ jobs:
           args: "check --fix"
 
       # --- FORMATO (Aplica el formato automáticamente) ---
-      - name: Ejecutar Ruff Format 
+      - name: Ejecutar Ruff Format
         uses: astral-sh/ruff-action@v3
         with:
           args: "format"

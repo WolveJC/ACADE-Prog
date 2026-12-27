@@ -40,7 +40,8 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 # En local, FRONTEND_ORIGIN apunta a localhost:3000 (tu npm start).
 # -----------------------------------------------------------------
 FRONTEND_ORIGIN = os.environ.get(
-    "FRONTEND_ORIGIN", "http://localhost:3000,https://dev-wolvespage.vercel.app"
+    "FRONTEND_ORIGIN",
+    "http://localhost:3000,https://dev-wolvespage.vercel.app,https://wolvespage.vercel.app",
 )
 ALLOWED_ORIGINS = [
     origin.strip().rstrip("/") for origin in FRONTEND_ORIGIN.split(",") if origin.strip()
@@ -238,6 +239,7 @@ def normalize_nutrients(edamam_data):
 
     return {"totalNutrients": normalized}
 
+
 # ===================================================================
 # Endpoint 3: Analisis nutricional (reemplaza el fetch a RapidAPI que
 # vivia en CafePage.jsx, con la key hardcodeada). El cliente manda la
@@ -282,9 +284,7 @@ def post_nutricion():
         edamam_data = resp.json()
 
         if not isinstance(edamam_data, dict):
-            return jsonify({
-                "error": "La respuesta nutricional no tiene un formato válido."
-            }), 502
+            return jsonify({"error": "La respuesta nutricional no tiene un formato válido."}), 502
 
         return jsonify(normalize_nutrients(edamam_data))
     except requests.RequestException:

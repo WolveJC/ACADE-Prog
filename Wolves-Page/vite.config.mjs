@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   define: {
     "import.meta.env.VITE_BACKEND_URL": JSON.stringify(
-      process.env.VITE_BACKEND_URL || "http://localhost:5000"
+      process.env.VITE_BACKEND_URL || "http://localhost:5000",
     ),
   },
 
@@ -36,4 +36,3 @@ export default defineConfig({
     port: 3000,
   },
 });
-

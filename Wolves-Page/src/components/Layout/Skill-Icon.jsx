@@ -108,7 +108,7 @@ const SkillIcon = ({ skill, mousePosition, isSidebarHovering }) => {
 				transition-transform
 				duration-100
 				ease-out
-				focus:outline-none
+				focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50
 				flower-trigger
 			"
 			onMouseEnter={() => setIsFocused(true)}

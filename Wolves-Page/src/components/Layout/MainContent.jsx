@@ -4,9 +4,15 @@ import { useCarouselContext } from "../../context/GlobalCarousel";
 import { projectsData } from "../../data/projects";
 import usePageTitle from "../../hooks/usePageTitle";
 import { chunkProjects, PROJECTS_PAGE_SIZE } from "../../utils/chunkProjects";
+
+// Secciones fijas
 import AboutMe from "../Sections/AboutMe";
-import Projects from "../Sections/Projects";
 import Welcome from "../Sections/Welcome";
+
+// Importar ProjectCard y datos
+import Projects from "../Sections/Projects"; // ahora genera páginas dinámicas
+
+// Importar SectionWrapper
 import SectionWrapper from "./SectionWrapper.jsx";
 
 const FLOWER_CLASS = "flower-trigger";
@@ -28,14 +34,20 @@ const MainContent = () => {
 	const HEADER_HEIGHT = "64px";
 	const isAccelerating = Math.abs(currentSpeed) > 5.5;
 
+	// -------------------------------------------------------------
+	// Generar páginas dinámicas de proyectos
+	// -------------------------------------------------------------
 	const projectPages = chunkProjects(projectsData, PROJECTS_PAGE_SIZE);
 
+	// -------------------------------------------------------------
+	// Construir TODAS las secciones del carrusel
+	// -------------------------------------------------------------
 	// 1. Agregamos un 'id' único a cada sección para evitar usar el índice como key
 	const sections = [
 		{ id: "welcome", component: <Welcome />, mode: "center" },
 		...projectPages.map((page, i) => ({
 			id: `projects-page-${i}`,
-			component: <Projects pageIndex={i} />,
+			component: <Projects pageIndex={i} />, // Projects.jsx ya sabe renderizar la página correcta
 			mode: "panel",
 		})),
 		{ id: "about-me", component: <AboutMe />, mode: "default" },
@@ -51,7 +63,9 @@ const MainContent = () => {
 
 	return (
 		<>
+			{/* Contenedor principal del carrusel */}
 			<div className="relative w-full h-[calc(100dvh-64px)] overflow-hidden">
+				{/* Carrusel */}
 				{/* 2. Agregamos role, tabIndex y onKeyDown al contenedor con onClick */}
 				{/* biome-ignore lint/a11y/useSemanticElements: El contenedor envuelve tarjetas y enlaces interactivos, por lo que no puede ser un <button> nativo */}
 				<div
@@ -78,6 +92,7 @@ const MainContent = () => {
 					))}
 				</div>
 
+				{/* Flecha IZQUIERDA */}
 				<ArrowButton
 					side="left"
 					height={HEADER_HEIGHT}
@@ -86,6 +101,7 @@ const MainContent = () => {
 					onStop={stopAcceleration}
 				/>
 
+				{/* Flecha DERECHA */}
 				<ArrowButton
 					side="right"
 					height={HEADER_HEIGHT}
@@ -95,6 +111,7 @@ const MainContent = () => {
 				/>
 			</div>
 
+			{/* Indicador de velocidad / pausa */}
 			{(isPaused || isAccelerating) && (
 				<div
 					className="

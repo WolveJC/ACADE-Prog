@@ -2,7 +2,7 @@ name: "CodeQL Advanced"
 
 on:
   push:
-    branches: [ "dev" ]
+    branches: [ "dev", "main"]
   pull_request:
     branches: [ "main" ]
   schedule:
@@ -74,6 +74,7 @@ jobs:
         uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
+          config-file: ./.github/codeql/codeql-config.yml
 
       # Compilación condicional
       - name: Build C/C++

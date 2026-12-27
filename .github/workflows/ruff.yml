@@ -2,9 +2,9 @@ name: Ruff Lint Format & Test
 
 on:
   push:
-    branches: [ "dev" ]
+    branches: ["dev"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
 
 jobs:
   test-and-lint:
@@ -14,14 +14,14 @@ jobs:
 
     strategy:
       matrix:
-        python-version: [ "3.8", "3.11", "3.14" ]
+        python-version: ["3.10", "3.12", "3.14"]
 
     steps:
       - name: Checkout del código
         uses: actions/checkout@v7
 
       - name: Configurar Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -29,6 +29,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f unidad_3/Flask/requisitos.txt ]; then pip install -r unidad_3/Flask/requisitos.txt; fi
+          if [ -f unidad_3/Flask/requisitos-dev.txt ]; then pip install -r unidad_3/Flask/requisitos-dev.txt; fi
           if [ -f unidad_7/pystock_management/requisitos.txt ]; then pip install -r unidad_7/pystock_management/requisitos.txt; fi
           pip install pytest pytest-cov
 
@@ -41,7 +43,7 @@ jobs:
           args: "check --fix"
 
       # --- FORMATO (Aplica el formato automáticamente) ---
-      - name: Ejecutar Ruff Format 
+      - name: Ejecutar Ruff Format
         uses: astral-sh/ruff-action@v3
         with:
           args: "format"
@@ -49,9 +51,9 @@ jobs:
       # --- TESTS ---
       - name: Ejecutar Tests con Pytest
         env:
-          PYTHONPATH: ${{ github.workspace }}/unidad_7/pystock_management:${{ github.workspace }}
+          PYTHONPATH: ${{ github.workspace }}/unidad_3/Flask:${{ github.workspace }}/unidad_7/pystock_management:${{ github.workspace }}
         run: |
-          pytest tests/ --cov=unidad_1 --cov-report=term-missing
+          pytest tests/ unidad_3/Flask/tests/ --cov=unidad_1 --cov=unidad_3/Flask --cov-report=term-missing
 
       - name: Evaluar resultados del Linter
         if: steps.ruff_check.outcome == 'failure'
@@ -59,13 +61,13 @@ jobs:
           echo "Se encontraron errores de linter no corregibles automáticamente."
           exit 1
 
-      # Auto-commit si el formateador ajustó algo en la rama main
+      # Auto-commit si el formateador ajustó algo en la rama de trabajo actual (push)
       - name: Commit formatted changes
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name == 'push'
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add -u
           git commit -m "style: auto-format python files via Ruff [CI]" || echo "No changes to format"
-          git pull --rebase origin main || echo "No remote changes to pull"
-          git push || echo "Push skipped due to concurrent updates"
+          git pull --rebase origin ${{ github.ref_name }} || echo "No remote changes to pull"
+          git push origin HEAD:${{ github.ref_name }} || echo "Push skipped due to concurrent updates"

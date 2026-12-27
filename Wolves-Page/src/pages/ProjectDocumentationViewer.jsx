@@ -1,4 +1,3 @@
-import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { useEffect, useState } from "react";
 import {
 	FaChevronLeft,
@@ -8,6 +7,8 @@ import {
 	FaSun,
 } from "react-icons/fa";
 import { Document, Page, pdfjs } from "react-pdf";
+import "react-pdf/dist/Page/TextLayer.css";
+import workerSrc from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;
 
@@ -89,6 +90,7 @@ const ProjectDocumentationViewer = () => {
 			<Document
 				file={DOCUMENT_PATH}
 				onLoadSuccess={onDocumentLoadSuccess}
+				options={{ isEvalSupported: false }}
 				loading={
 					<p className="text-center font-bold animate-pulse p-10 mx-auto">
 						Cargando Reporte...

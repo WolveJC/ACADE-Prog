@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useRef } from "react";
+import { BACKEND_URL } from "../../config/api";
 
 // Antes: fetch directo a TheMealDB desde el navegador. Ahora pasa por
 // nuestro propio backend (Wolves-Page-Backend), que además aplica el
 // límite de cuota por visitante.
-const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "").replace(/\/$/, "");
 
 // CRÍTICO: Recibe onRecipeLoaded como prop
 const RecipeCard = ({ onRecipeLoaded }) => {

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { BACKEND_URL } from "../../config/api";
 
 // Paleta de Colores: Pan Tostado/Dorado: #EEDCB3, Café Oscuro: #4B3621
 
 // Antes: la API key de Spoonacular vivía aquí mismo, en texto plano,
 // visible para cualquiera que abriera las DevTools. Ahora la key vive
 // solo en el servidor (Wolves-Page-Backend); el navegador nunca la ve.
-const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "").replace(/\/$/, "");
 
 const TriviaWidget = () => {
   const [trivia, setTrivia] = useState("");

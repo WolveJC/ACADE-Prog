@@ -4,6 +4,7 @@ import RecipeCard from "../components/Cafe/RecipeCard";
 import TriviaWidget from "../components/Cafe/TriviaWidget";
 import CafeSidebar from "../components/Cafe/CafeSidebar";
 import { useNutritionContext } from "../context/NutritionContext";
+import { BACKEND_URL } from "../config/api";
 
 // Antes: la key de RapidAPI vivía aquí en texto plano, y este mismo
 // archivo normalizaba los ingredientes (normalizeIngredient /
@@ -12,7 +13,6 @@ import { useNutritionContext } from "../context/NutritionContext";
 // la receta completa (tal cual la devuelve MealDB) y el backend hace
 // la normalización + la llamada a RapidAPI con su key, que el
 // navegador nunca ve.
-const BACKEND_URL = (import.meta.env.VITE_BACKEND_URL || "").replace(/\/$/, "");
 
 const CafePage = () => {
   usePageTitle("WolveJC | El Café de las APIs");

@@ -93,7 +93,7 @@ body {
 
 .libro-antiguo {
   @apply bg-pan-tostado text-cafe-oscuro font-serif shadow-lg;
-  background-image: url("../../public/textures/paper.webp");
+  background-image: url("/textures/paper.webp");
   background-size: cover;
   background-repeat: repeat;
 }
@@ -128,7 +128,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../../public/textures/paper.webp");
+  background-image: url("/textures/paper.webp");
   background-size: cover;
   background-repeat: repeat;
   opacity: 0.22;

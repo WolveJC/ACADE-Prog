@@ -13,6 +13,7 @@ intermediario entre el navegador del usuario y las 3 APIs externas
    llamadas, para proteger la cuota gratuita de las 3 APIs.
 """
 
+import math
 import os
 import re
 from urllib.parse import urlparse
@@ -39,7 +40,8 @@ app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
 # En local, FRONTEND_ORIGIN apunta a localhost:3000 (tu npm start).
 # -----------------------------------------------------------------
 FRONTEND_ORIGIN = os.environ.get(
-    "FRONTEND_ORIGIN", "http://localhost:3000,https://dev-wolvespage.vercel.app"
+    "FRONTEND_ORIGIN",
+    "http://localhost:3000,https://dev-wolvespage.vercel.app,https://wolvespage.vercel.app",
 )
 ALLOWED_ORIGINS = [
     origin.strip().rstrip("/") for origin in FRONTEND_ORIGIN.split(",") if origin.strip()
@@ -148,6 +150,97 @@ def normalize_ingredient(measure, ingredient):
 
 
 # ===================================================================
+# normalize_nutrients: transforma la respuesta de Edamam en una
+# estructura estable para el catalogo nutricional del frontend.
+# Los nombres de salida coinciden con las claves de nutritionData,
+# eliminando los espacios para facilitar su correspondencia.
+# ===================================================================
+NUTRIENT_MAP = {
+    "Calorías": ("ENERC_KCAL", "kcal"),
+    "Proteínas": ("PROCNT", "g"),
+    "Carbohidratos": ("CHOCDF", "g"),
+    "GrasasTotales": ("FAT", "g"),
+    "GrasasSaturadas": ("FASAT", "g"),
+    "GrasasMonoinsaturadas": ("FAMS", "g"),
+    "GrasasPoliinsaturadas": ("FAPU", "g"),
+    "Fibra": ("FIBTG", "g"),
+    "Azúcares": ("SUGAR", "g"),
+    "Sodio": ("NA", "mg"),
+    "Colesterol": ("CHOLE", "mg"),
+    "Fósforo": ("P", "mg"),
+    "Calcio": ("CA", "mg"),
+    "Hierro": ("FE", "mg"),
+    "Magnesio": ("MG", "mg"),
+    "Potasio": ("K", "mg"),
+    "Zinc": ("ZN", "mg"),
+    "VitaminaA": ("VITA_RAE", "µg"),
+    "VitaminaC": ("VITC", "mg"),
+    "VitaminaD": ("VITD", "µg"),
+    "VitaminaE": ("TOCPHA", "mg"),
+    "VitaminaK": ("VITK1", "µg"),
+    "VitaminaB1": ("THIA", "mg"),
+    "VitaminaB2": ("RIBF", "mg"),
+    "VitaminaB3": ("NIA", "mg"),
+    "VitaminaB5": ("PANTAC", "mg"),
+    "VitaminaB6": ("VITB6A", "mg"),
+    "VitaminaB7": ("BIOT", "µg"),
+    "VitaminaB9": ("FOLDFE", "µg"),
+    "VitaminaB12": ("VITB12", "µg"),
+}
+
+CORE_NUTRIENTS = {
+    "Calorías",
+    "Proteínas",
+    "Carbohidratos",
+    "GrasasTotales",
+}
+
+
+def normalize_nutrients(edamam_data):
+    source = edamam_data.get("totalNutrients") or {}
+    normalized = {}
+
+    for name, (edamam_key, unit) in NUTRIENT_MAP.items():
+        nutrient = source.get(edamam_key)
+
+        if not isinstance(nutrient, dict):
+            if name in CORE_NUTRIENTS:
+                normalized[name] = {
+                    "quantity": 0,
+                    "unit": unit,
+                }
+            continue
+
+        raw_quantity = nutrient.get("quantity")
+
+        if isinstance(raw_quantity, bool):
+            continue
+
+        try:
+            quantity = float(raw_quantity)
+        except (TypeError, ValueError):
+            continue
+
+        if not math.isfinite(quantity):
+            continue
+
+        normalized[name] = {
+            "quantity": quantity,
+            "unit": unit,
+        }
+
+    for name in CORE_NUTRIENTS:
+        if name not in normalized:
+            unit = NUTRIENT_MAP[name][1]
+            normalized[name] = {
+                "quantity": 0,
+                "unit": unit,
+            }
+
+    return {"totalNutrients": normalized}
+
+
+# ===================================================================
 # Endpoint 3: Analisis nutricional (reemplaza el fetch a RapidAPI que
 # vivia en CafePage.jsx, con la key hardcodeada). El cliente manda la
 # receta completa (tal cual la devuelve TheMealDB) y este endpoint
@@ -188,7 +281,12 @@ def post_nutricion():
             timeout=15,
         )
         resp.raise_for_status()
-        return jsonify(resp.json())
+        edamam_data = resp.json()
+
+        if not isinstance(edamam_data, dict):
+            return jsonify({"error": "La respuesta nutricional no tiene un formato válido."}), 502
+
+        return jsonify(normalize_nutrients(edamam_data))
     except requests.RequestException:
         return jsonify({"error": "El servicio de nutrición falló. Intenta más tarde."}), 502
 

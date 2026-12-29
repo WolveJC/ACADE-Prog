@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, output, signal } from "@angular/core";
-import { MealRecipe } from "../../../models/portfolio.models";
+import type { MealRecipe } from "../../../models/portfolio.models";
 import { CafeApiService } from "../../../services/cafe-api.service";
 
 @Component({
@@ -111,7 +111,7 @@ export class RecipeCardComponent {
     for (let i = 1; i <= 20; i++) {
       const name = meal[`strIngredient${i}`];
       const measure = meal[`strMeasure${i}`];
-      if (name && name.trim()) {
+      if (name?.trim()) {
         list.push({ name: name.trim(), measure: (measure || "").trim() });
       }
     }

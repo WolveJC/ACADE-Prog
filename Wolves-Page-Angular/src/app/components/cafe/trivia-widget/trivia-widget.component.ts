@@ -1,5 +1,5 @@
-import { Component, OnInit, inject, signal } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
+import { Component, inject, type OnInit, signal } from "@angular/core";
 import { CafeApiService } from "../../../services/cafe-api.service";
 
 @Component({
@@ -35,9 +35,7 @@ export class TriviaWidgetComponent implements OnInit {
       if (err instanceof HttpErrorResponse && err.status === 429) {
         this.trivia.set("Ya usaste tu curiosidad del día. Vuelve más tarde.");
       } else {
-        this.trivia.set(
-          "Curiosidad del día no disponible. Inténtalo de nuevo más tarde."
-        );
+        this.trivia.set("Curiosidad del día no disponible. Inténtalo de nuevo más tarde.");
       }
     } finally {
       this.isLoading.set(false);

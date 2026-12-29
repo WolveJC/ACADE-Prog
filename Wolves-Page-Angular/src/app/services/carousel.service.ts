@@ -1,4 +1,4 @@
-import { Injectable, signal, computed } from "@angular/core";
+import { computed, Injectable, signal } from "@angular/core";
 import { PROJECTS_DATA } from "../data/projects";
 import { getUniqueSectionsCount } from "../utils/chunk-projects";
 

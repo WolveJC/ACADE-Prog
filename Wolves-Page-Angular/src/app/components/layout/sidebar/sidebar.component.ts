@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, signal } from "@angular/core";
+import { Component, type OnDestroy, type OnInit, signal } from "@angular/core";
 import { SKILLS_DATA } from "../../../data/skills";
 import { SkillIconComponent } from "../skill-icon/skill-icon.component";
 

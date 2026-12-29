@@ -1,7 +1,7 @@
-import { Injectable, inject, signal } from "@angular/core";
 import { HttpClient, HttpErrorResponse } from "@angular/common/http";
+import { Injectable, inject, signal } from "@angular/core";
 import { firstValueFrom } from "rxjs";
-import {
+import type {
   EdamamResponse,
   MealDbResponse,
   MealRecipe,
@@ -59,7 +59,7 @@ export class CafeApiService {
     this.isNutritionLoading.set(true);
     try {
       const data = await firstValueFrom(
-        this.http.post<EdamamResponse>("/api/nutricion", { recipe })
+        this.http.post<EdamamResponse>("/api/nutricion", { recipe }),
       );
       this.nutritionData.set(this.normalizeEdamam(data));
       this.nutritionError.set(null);
@@ -67,19 +67,14 @@ export class CafeApiService {
       this.nutritionData.set(null);
       if (err instanceof HttpErrorResponse) {
         if (err.status === 429) {
-          this.nutritionError.set(
-            "Ya usaste tu análisis nutricional del día. Vuelve más tarde."
-          );
+          this.nutritionError.set("Ya usaste tu análisis nutricional del día. Vuelve más tarde.");
         } else {
           this.nutritionError.set(
-            err.error?.error ||
-              "El análisis nutricional no está disponible en este momento."
+            err.error?.error || "El análisis nutricional no está disponible en este momento.",
           );
         }
       } else {
-        this.nutritionError.set(
-          "No se pudo conectar con el servicio nutricional."
-        );
+        this.nutritionError.set("No se pudo conectar con el servicio nutricional.");
       }
     } finally {
       this.isNutritionLoading.set(false);

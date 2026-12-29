@@ -1,8 +1,16 @@
-import { Component, OnDestroy, OnInit, computed, inject, input, signal } from "@angular/core";
-import { AvatarComponent } from "../../ui/avatar/avatar.component";
+import {
+  Component,
+  computed,
+  inject,
+  input,
+  type OnDestroy,
+  type OnInit,
+  signal,
+} from "@angular/core";
 import { CarouselService } from "../../../services/carousel.service";
 import { TransitionService } from "../../../services/transition.service";
 import { getSectionBackgroundColor } from "../../../utils/section-color";
+import { AvatarComponent } from "../../ui/avatar/avatar.component";
 
 @Component({
   selector: "app-header",
@@ -102,34 +110,31 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   private readonly onScroll = () => this.scrollY.set(window.scrollY || 0);
 
-  readonly buttonText = computed(() =>
-    this.isCafePage() ? "Volver al Bosque" : "Ir al Café ☕"
-  );
+  readonly buttonText = computed(() => (this.isCafePage() ? "Volver al Bosque" : "Ir al Café ☕"));
   readonly buttonTo = computed(() => (this.isCafePage() ? "/" : "/cafe"));
   readonly buttonBgClass = computed(() =>
     this.isCafePage()
       ? "bg-bosque-verde hover:bg-green-700 text-white"
-      : "bg-pan-tostado text-cafe-oscuro hover:bg-white"
+      : "bg-pan-tostado text-cafe-oscuro hover:bg-white",
   );
   readonly iconClass = computed(() =>
     this.isCafePage()
       ? "w-6 h-6 text-pan-tostado hover:text-white transition duration-300"
-      : "w-6 h-6 text-green-300 hover:text-white transition duration-300"
+      : "w-6 h-6 text-green-300 hover:text-white transition duration-300",
   );
   readonly headerBgStyle = computed(() =>
     this.isCafePage()
       ? null
       : getSectionBackgroundColor(
           this.carousel.currentSlideIndex(),
-          this.carousel.totalUniqueSlides
-        )
+          this.carousel.totalUniqueSlides,
+        ),
   );
   readonly headerClasses = computed(() => {
     if (this.isCafePage()) {
       return "bg-cafe-oscuro border-b border-pan-tostado backdrop-blur-none";
     }
-    const opacity =
-      this.scrollY() > 50 ? "opacity-100" : "opacity-90 backdrop-blur-xs";
+    const opacity = this.scrollY() > 50 ? "opacity-100" : "opacity-90 backdrop-blur-xs";
     return `border-transparent ${opacity} backdrop-blur-xs`;
   });
 

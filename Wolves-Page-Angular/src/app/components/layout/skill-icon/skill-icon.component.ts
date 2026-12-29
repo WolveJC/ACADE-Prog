@@ -1,13 +1,13 @@
 import {
   Component,
-  ElementRef,
-  OnDestroy,
-  ViewChild,
   computed,
+  type ElementRef,
   input,
+  type OnDestroy,
   signal,
+  ViewChild,
 } from "@angular/core";
-import { Skill } from "../../../models/portfolio.models";
+import type { Skill } from "../../../models/portfolio.models";
 
 const INFLUENCE_RADIUS = 120;
 const MAX_SCALE = 1.6;
@@ -95,9 +95,7 @@ export class SkillIconComponent implements OnDestroy {
   readonly animatedValue = signal(0);
   private frameId: number | null = null;
 
-  readonly showTooltip = computed(
-    () => this.isFocused() && this.isSidebarHovering()
-  );
+  readonly showTooltip = computed(() => this.isFocused() && this.isSidebarHovering());
 
   readonly barColor = computed(() => {
     const s = this.skill();

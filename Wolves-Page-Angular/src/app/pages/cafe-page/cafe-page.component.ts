@@ -1,10 +1,10 @@
-import { Component, OnInit, inject, signal } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
+import { Component, inject, type OnInit, signal } from "@angular/core";
 import { CafeSidebarComponent } from "../../components/cafe/cafe-sidebar/cafe-sidebar.component";
 import { RecipeCardComponent } from "../../components/cafe/recipe-card/recipe-card.component";
 import { TriviaWidgetComponent } from "../../components/cafe/trivia-widget/trivia-widget.component";
+import type { MealRecipe } from "../../models/portfolio.models";
 import { CafeApiService } from "../../services/cafe-api.service";
-import { MealRecipe } from "../../models/portfolio.models";
 
 @Component({
   selector: "app-cafe-page",
@@ -71,9 +71,7 @@ export class CafePageComponent implements OnInit {
       if (err instanceof HttpErrorResponse && err.status === 429) {
         this.recipeError.set("Ya alcanzaste el límite de recetas por ahora.");
       } else {
-        this.recipeError.set(
-          "No se pudo cargar la receta del día. Intenta más tarde."
-        );
+        this.recipeError.set("No se pudo cargar la receta del día. Intenta más tarde.");
       }
     } finally {
       this.isRecipeLoading.set(false);

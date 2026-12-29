@@ -14,9 +14,7 @@ function readCssVar(varName: string, fallbackHex: string): string {
   if (typeof window === "undefined" || typeof document === "undefined") {
     return fallbackHex;
   }
-  const value = getComputedStyle(document.documentElement)
-    .getPropertyValue(varName)
-    .trim();
+  const value = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
   return value || fallbackHex;
 }
 

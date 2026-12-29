@@ -1,5 +1,5 @@
 import { Component, input } from "@angular/core";
-import { Project } from "../../../models/portfolio.models";
+import type { Project } from "../../../models/portfolio.models";
 
 @Component({
   selector: "app-project-card",

@@ -5,37 +5,37 @@ import SkillIcon from "./Skill-Icon";
 const FLOWER_CLASS = "flower-trigger";
 
 const Sidebar = () => {
-	const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-	const [isSidebarHovering, setIsSidebarHovering] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isSidebarHovering, setIsSidebarHovering] = useState(false);
 
-	const sidebarRef = useRef(null);
+  const sidebarRef = useRef(null);
 
-	// Optimización: usar requestAnimationFrame para suavizar el tracking
-	useEffect(() => {
-		let frameId = null;
+  // Optimización: usar requestAnimationFrame para suavizar el tracking
+  useEffect(() => {
+    let frameId = null;
 
-		const handleMouseMove = (e) => {
-			if (frameId) cancelAnimationFrame(frameId);
-			frameId = requestAnimationFrame(() => {
-				setMousePosition({ x: e.clientX, y: e.clientY });
-			});
-		};
+    const handleMouseMove = (e) => {
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(() => {
+        setMousePosition({ x: e.clientX, y: e.clientY });
+      });
+    };
 
-		window.addEventListener("mousemove", handleMouseMove);
-		return () => {
-			window.removeEventListener("mousemove", handleMouseMove);
-			if (frameId) cancelAnimationFrame(frameId);
-		};
-	}, []);
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => {
+      window.removeEventListener("mousemove", handleMouseMove);
+      if (frameId) cancelAnimationFrame(frameId);
+    };
+  }, []);
 
-	// Sidebar responsive
-	const widthClass = "w-14 sm:w-16";
+  // Sidebar responsive
+  const widthClass = "w-14 sm:w-16";
 
-	return (
-		<aside
-			ref={sidebarRef}
-			aria-label="Barra lateral de habilidades"
-			className={`
+  return (
+    <aside
+      ref={sidebarRef}
+      aria-label="Barra lateral de habilidades"
+      className={`
                 fixed top-0 left-0 
                 h-dvh 
                 z-40 
@@ -47,22 +47,22 @@ const Sidebar = () => {
                 ${widthClass}
                 ${FLOWER_CLASS}
             `}
-			onMouseEnter={() => setIsSidebarHovering(true)}
-			onMouseLeave={() => setIsSidebarHovering(false)}
-		>
-			<div className="flex flex-col space-y-4 sm:space-y-6 mt-4">
-				{skillsData.map((skill) => (
-					<SkillIcon
-						key={skill.name}
-						skill={skill}
-						mousePosition={mousePosition}
-						sidebarRef={sidebarRef}
-						isSidebarHovering={isSidebarHovering}
-					/>
-				))}
-			</div>
-		</aside>
-	);
+      onMouseEnter={() => setIsSidebarHovering(true)}
+      onMouseLeave={() => setIsSidebarHovering(false)}
+    >
+      <div className="flex flex-col space-y-4 sm:space-y-6 mt-4">
+        {skillsData.map((skill) => (
+          <SkillIcon
+            key={skill.name}
+            skill={skill}
+            mousePosition={mousePosition}
+            sidebarRef={sidebarRef}
+            isSidebarHovering={isSidebarHovering}
+          />
+        ))}
+      </div>
+    </aside>
+  );
 };
 
 export default Sidebar;

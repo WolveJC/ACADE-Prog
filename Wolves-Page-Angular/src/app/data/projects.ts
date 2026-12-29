@@ -1,39 +1,32 @@
-import { Project } from "../models/portfolio.models";
+import type { Project } from "../models/portfolio.models";
 
 export const PROJECTS_DATA: Project[] = [
   {
     id: "A9#kT7!pQ2$z",
     title: "DataFly",
     imageUrl: "/assets/datafly.png",
-    description:
-      "Ejercicio de manejo de archivos en C++ para simular una línea de vuelo.",
-    repoLink:
-      "https://github.com/WolveJC/ACADE-Prog/blob/main/Curso-CPP/If-matason-fly.cpp",
+    description: "Ejercicio de manejo de archivos en C++ para simular una línea de vuelo.",
+    repoLink: "https://github.com/WolveJC/ACADE-Prog/blob/main/Curso-CPP/If-matason-fly.cpp",
   },
   {
     id: "mX4&Z1@rL8^y",
     title: "Struct Bank",
     imageUrl: "/assets/structbank.png",
-    description:
-      "Programa en C++ que simula un sistema bancario usando estructuras de datos.",
-    repoLink:
-      "https://github.com/WolveJC/ACADE-Prog/blob/main/Curso-CPP/banco-cuenta.cpp",
+    description: "Programa en C++ que simula un sistema bancario usando estructuras de datos.",
+    repoLink: "https://github.com/WolveJC/ACADE-Prog/blob/main/Curso-CPP/banco-cuenta.cpp",
   },
   {
     id: "!G7u$Q9h*V2w",
     title: "TaskFlow",
     imageUrl: "/assets/taskflow.png",
-    description:
-      "Manejo de tareas en C++ usando Programación Orientada a Objetos (POO).",
-    repoLink:
-      "https://github.com/WolveJC/ACADE-Prog/blob/main/Curso-CPP/Tareas%20completa.cpp",
+    description: "Manejo de tareas en C++ usando Programación Orientada a Objetos (POO).",
+    repoLink: "https://github.com/WolveJC/ACADE-Prog/blob/main/Curso-CPP/Tareas%20completa.cpp",
   },
   {
     id: "R3^nF6#oT8@b",
     title: "Objectus Rex",
     imageUrl: "/assets/objectusrex.png",
-    description:
-      "Ejercicio de POO en C++ enfocado en el diseño de clases y herencia.",
+    description: "Ejercicio de POO en C++ enfocado en el diseño de clases y herencia.",
     repoLink:
       "https://github.com/WolveJC/ACADE-Prog/blob/main/Curso-CPP/Jerarqu%C3%ADa_persona.cpp",
   },
@@ -41,8 +34,7 @@ export const PROJECTS_DATA: Project[] = [
     id: "zP5!L1$kW7^x",
     title: "PySorter",
     imageUrl: "/assets/pysorter.png",
-    description:
-      "Organizador y clasificador de archivos en Google Drive usando Python.",
+    description: "Organizador y clasificador de archivos en Google Drive usando Python.",
     repoLink: "https://github.com/WolveJC/ACADE-Prog/tree/main/Ejercicio%201",
   },
   {
@@ -59,8 +51,7 @@ export const PROJECTS_DATA: Project[] = [
     imageUrl: "/assets/kitchenjsonconnect.png",
     description:
       "Manejo de archivos JSON con Python para simular un stock con operaciones de Compra/Uso.",
-    repoLink:
-      "https://github.com/WolveJC/ACADE-Prog/tree/main/Unidad%203/Flask",
+    repoLink: "https://github.com/WolveJC/ACADE-Prog/tree/main/Unidad%203/Flask",
   },
   {
     id: "X7!pR2^mQ9@z",

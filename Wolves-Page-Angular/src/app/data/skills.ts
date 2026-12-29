@@ -1,4 +1,4 @@
-import { Skill } from "../models/portfolio.models";
+import type { Skill } from "../models/portfolio.models";
 
 export const SKILLS_DATA: Skill[] = [
   {

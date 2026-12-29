@@ -102,33 +102,33 @@ Estructura del proyecto
 
 Wolves-Page/
 ├── public/
-│   ├── docs/
-│   │   └── doc_proj.pdf
-│   ├── textures/
-│   ├── manifest.json
-│   ├── robots.txt
-│   ├── sitemap.xml
-│   └── .well-known/
+│ ├── docs/
+│ │ └── doc_proj.pdf
+│ ├── textures/
+│ ├── manifest.json
+│ ├── robots.txt
+│ ├── sitemap.xml
+│ └── .well-known/
 │
 ├── src/
-│   ├── assets/
-│   │
-│   ├── components/
-│   │   ├── Cafe/
-│   │   ├── Cursor/
-│   │   ├── Layout/
-│   │   ├── Sections/
-│   │   └── UI/
-│   │
-│   ├── context/
-│   ├── data/
-│   ├── hooks/
-│   ├── pages/
-│   ├── styles/
-│   ├── utils/
-│   │
-│   ├── App.jsx
-│   └── index.js
+│ ├── assets/
+│ │
+│ ├── components/
+│ │ ├── Cafe/
+│ │ ├── Cursor/
+│ │ ├── Layout/
+│ │ ├── Sections/
+│ │ └── UI/
+│ │
+│ ├── context/
+│ ├── data/
+│ ├── hooks/
+│ ├── pages/
+│ ├── styles/
+│ ├── utils/
+│ │
+│ ├── App.jsx
+│ └── index.js
 │
 ├── index.html
 ├── package.json
@@ -191,12 +191,12 @@ Wolves-Page utiliza un backend independiente para gestionar determinadas solicit
 En desarrollo, "vite.config.mjs" configura un proxy para las solicitudes que comienzan con "/api":
 
 server: {
-  proxy: {
-    "/api": {
-      target: "http://localhost:5000",
-      changeOrigin: true,
-    },
-  },
+proxy: {
+"/api": {
+target: "http://localhost:5000",
+changeOrigin: true,
+},
+},
 },
 
 Por tanto, el backend debe estar disponible en "http://localhost:5000", salvo que se modifique el destino del proxy.

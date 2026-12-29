@@ -1,6 +1,5 @@
-import React from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import App from "../src/App.jsx";
 import { projectsData } from "../src/data/projects";
@@ -31,17 +30,11 @@ vi.mock("../src/components/Layout/CafeLayout.jsx", () => ({
 }));
 
 vi.mock("../src/pages/ProjectDocumentationViewer.jsx", () => ({
-  default: () => (
-    <div data-testid="documentation-viewer">
-      ProjectDocumentationViewer
-    </div>
-  ),
+  default: () => <div data-testid="documentation-viewer">ProjectDocumentationViewer</div>,
 }));
 
 vi.mock("../src/components/Layout/TransitionOverlay", () => ({
-  default: () => (
-    <div data-testid="transition-overlay">TransitionOverlay</div>
-  ),
+  default: () => <div data-testid="transition-overlay">TransitionOverlay</div>,
 }));
 
 vi.mock("../src/components/Cursor/CustomCursor.jsx", () => ({
@@ -65,9 +58,7 @@ vi.mock("../src/context/GlobalCarousel.jsx", () => ({
 }));
 
 vi.mock("../src/context/TransitionContext", () => ({
-  TransitionProvider: ({ children }) => (
-    <div data-testid="transition-provider">{children}</div>
-  ),
+  TransitionProvider: ({ children }) => <div data-testid="transition-provider">{children}</div>,
 }));
 
 // --------------------------------------------------
@@ -95,20 +86,17 @@ describe("App", () => {
       ["/contact", "contact-page", true],
       ["/cafe", "cafe-layout", false],
       ["/documentacion", "documentation-viewer", false],
-    ])(
-      "muestra el contenido correcto en %s",
-      (path, expectedContent, sidebarVisible) => {
-        renderAtRoute(path);
+    ])("muestra el contenido correcto en %s", (path, expectedContent, sidebarVisible) => {
+      renderAtRoute(path);
 
-        expect(screen.getByTestId(expectedContent)).toBeInTheDocument();
+      expect(screen.getByTestId(expectedContent)).toBeInTheDocument();
 
-        if (sidebarVisible) {
-          expect(screen.getByTestId("sidebar")).toBeInTheDocument();
-        } else {
-          expect(screen.queryByTestId("sidebar")).not.toBeInTheDocument();
-        }
-      },
-    );
+      if (sidebarVisible) {
+        expect(screen.getByTestId("sidebar")).toBeInTheDocument();
+      } else {
+        expect(screen.queryByTestId("sidebar")).not.toBeInTheDocument();
+      }
+    });
 
     it("mantiene el layout compartido ante una ruta desconocida", () => {
       renderAtRoute("/ruta-inexistente");
@@ -121,9 +109,7 @@ describe("App", () => {
       expect(screen.queryByTestId("main-content")).not.toBeInTheDocument();
       expect(screen.queryByTestId("contact-page")).not.toBeInTheDocument();
       expect(screen.queryByTestId("cafe-layout")).not.toBeInTheDocument();
-      expect(
-        screen.queryByTestId("documentation-viewer"),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByTestId("documentation-viewer")).not.toBeInTheDocument();
     });
   });
 
@@ -140,9 +126,7 @@ describe("App", () => {
     it("reconoce /documentacion/ como ruta de documentación, pero conserva el Sidebar", () => {
       renderAtRoute("/documentacion/");
 
-      expect(
-        screen.getByTestId("documentation-viewer"),
-      ).toBeInTheDocument();
+      expect(screen.getByTestId("documentation-viewer")).toBeInTheDocument();
 
       // Comportamiento actual: location.pathname !== "/documentacion".
       expect(screen.getByTestId("sidebar")).toBeInTheDocument();
@@ -150,18 +134,16 @@ describe("App", () => {
   });
 
   describe("Elementos compartidos", () => {
-    it.each([
-      "/",
-      "/contact",
-      "/cafe",
-      "/documentacion",
-    ])("mantiene Header, Cursor y Overlay en %s", (path) => {
-      renderAtRoute(path);
+    it.each(["/", "/contact", "/cafe", "/documentacion"])(
+      "mantiene Header, Cursor y Overlay en %s",
+      (path) => {
+        renderAtRoute(path);
 
-      expect(screen.getByTestId("header")).toBeInTheDocument();
-      expect(screen.getByTestId("custom-cursor")).toBeInTheDocument();
-      expect(screen.getByTestId("transition-overlay")).toBeInTheDocument();
-    });
+        expect(screen.getByTestId("header")).toBeInTheDocument();
+        expect(screen.getByTestId("custom-cursor")).toBeInTheDocument();
+        expect(screen.getByTestId("transition-overlay")).toBeInTheDocument();
+      },
+    );
 
     it("mantiene el cursor fuera de los providers de contexto", () => {
       renderAtRoute("/");

@@ -1,18 +1,18 @@
 import {
-  AfterViewInit,
+  type AfterViewInit,
   Component,
-  ElementRef,
-  OnDestroy,
-  ViewChild,
+  type ElementRef,
   inject,
+  type OnDestroy,
+  ViewChild,
 } from "@angular/core";
-import { CarouselService } from "../../services/carousel.service";
-import { PROJECTS_DATA } from "../../data/projects";
-import { PROJECTS_PAGE_SIZE, chunkProjects } from "../../utils/chunk-projects";
 import { SectionWrapperComponent } from "../../components/layout/section-wrapper/section-wrapper.component";
-import { WelcomeComponent } from "../../components/sections/welcome/welcome.component";
-import { ProjectsComponent } from "../../components/sections/projects/projects.component";
 import { AboutMeComponent } from "../../components/sections/about-me/about-me.component";
+import { ProjectsComponent } from "../../components/sections/projects/projects.component";
+import { WelcomeComponent } from "../../components/sections/welcome/welcome.component";
+import { PROJECTS_DATA } from "../../data/projects";
+import { CarouselService } from "../../services/carousel.service";
+import { chunkProjects, PROJECTS_PAGE_SIZE } from "../../utils/chunk-projects";
 
 interface CarouselSlide {
   key: string;
@@ -24,12 +24,7 @@ interface CarouselSlide {
 @Component({
   selector: "app-main-content",
   standalone: true,
-  imports: [
-    SectionWrapperComponent,
-    WelcomeComponent,
-    ProjectsComponent,
-    AboutMeComponent,
-  ],
+  imports: [SectionWrapperComponent, WelcomeComponent, ProjectsComponent, AboutMeComponent],
   template: `
     <div class="relative w-full h-[calc(100vh-4rem)] overflow-hidden">
       <div

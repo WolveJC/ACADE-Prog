@@ -20,19 +20,13 @@ import { TransitionService } from "../../../services/transition.service";
 export class TransitionOverlayComponent {
   readonly transition = inject(TransitionService);
 
-  private readonly isGoingToCafe = computed(
-    () => this.transition.destinationPath() === "/cafe"
-  );
-  private readonly isComingFromCafe = computed(
-    () => this.transition.originPath() === "/cafe"
-  );
+  private readonly isGoingToCafe = computed(() => this.transition.destinationPath() === "/cafe");
+  private readonly isComingFromCafe = computed(() => this.transition.originPath() === "/cafe");
 
   readonly overlayText = computed(() => {
     if (this.isGoingToCafe()) return "Preparando...";
     if (this.isComingFromCafe()) return "Volviendo al Bosque...";
-    return this.transition.destinationPath() === "/contact"
-      ? "Contactando..."
-      : "Explorando...";
+    return this.transition.destinationPath() === "/contact" ? "Contactando..." : "Explorando...";
   });
 
   readonly overlayClass = computed(() => {

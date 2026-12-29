@@ -1,7 +1,7 @@
-import { Routes } from "@angular/router";
-import { MainContentComponent } from "./pages/main-content/main-content.component";
-import { ContactPageComponent } from "./pages/contact-page/contact-page.component";
+import type { Routes } from "@angular/router";
 import { CafePageComponent } from "./pages/cafe-page/cafe-page.component";
+import { ContactPageComponent } from "./pages/contact-page/contact-page.component";
+import { MainContentComponent } from "./pages/main-content/main-content.component";
 import { ProjectDocumentationViewerComponent } from "./pages/project-documentation-viewer/project-documentation-viewer.component";
 
 export const routes: Routes = [

@@ -1,18 +1,6 @@
-import React, { useCallback, useState } from "react";
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { useCallback, useState } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import RecipeCard from "../../src/components/Cafe/RecipeCard";
 
@@ -41,9 +29,7 @@ const createResponse = ({
 } = {}) => ({
   status,
   ok,
-  json: jsonError
-    ? vi.fn().mockRejectedValue(jsonError)
-    : vi.fn().mockResolvedValue(data),
+  json: jsonError ? vi.fn().mockRejectedValue(jsonError) : vi.fn().mockResolvedValue(data),
 });
 
 const renderRecipeCard = (onRecipeLoaded = vi.fn()) =>
@@ -57,9 +43,7 @@ describe("RecipeCard", () => {
 
     vi.stubGlobal("fetch", vi.fn());
 
-    consoleError = vi
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
+    consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -77,9 +61,7 @@ describe("RecipeCard", () => {
         expect(fetch).toHaveBeenCalledTimes(1);
       });
 
-      expect(fetch).toHaveBeenCalledWith(
-        `${BACKEND_URL}/api/receta`,
-      );
+      expect(fetch).toHaveBeenCalledWith(`${BACKEND_URL}/api/receta`);
     });
 
     it("muestra el indicador de carga mientras espera la respuesta", () => {
@@ -87,9 +69,7 @@ describe("RecipeCard", () => {
 
       renderRecipeCard();
 
-      expect(
-        screen.getByText(/Preparando el plato del día/i),
-      ).toBeInTheDocument();
+      expect(screen.getByText(/Preparando el plato del día/i)).toBeInTheDocument();
     });
 
     it("retira el indicador de carga cuando termina la solicitud", async () => {
@@ -101,9 +81,7 @@ describe("RecipeCard", () => {
         name: recipe.strMeal,
       });
 
-      expect(
-        screen.queryByText(/Preparando el plato del día/i),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText(/Preparando el plato del día/i)).not.toBeInTheDocument();
     });
   });
 
@@ -119,9 +97,7 @@ describe("RecipeCard", () => {
         }),
       ).toBeInTheDocument();
 
-      expect(
-        screen.getByText(recipe.strInstructions),
-      ).toBeInTheDocument();
+      expect(screen.getByText(recipe.strInstructions)).toBeInTheDocument();
     });
 
     it("notifica al padre con la receta completa", async () => {
@@ -169,8 +145,7 @@ describe("RecipeCard", () => {
       });
 
       const expectedUrl =
-        `${BACKEND_URL}/api/proxy-imagen?url=` +
-        encodeURIComponent(recipe.strMealThumb);
+        `${BACKEND_URL}/api/proxy-imagen?url=` + encodeURIComponent(recipe.strMealThumb);
 
       expect(image).toHaveAttribute("src", expectedUrl);
     });
@@ -213,9 +188,7 @@ describe("RecipeCard", () => {
         expect(onRecipeLoaded).toHaveBeenCalledWith(null);
       });
 
-      expect(
-        screen.getByText(/no pudimos cargar la receta/i),
-      ).toBeInTheDocument();
+      expect(screen.getByText(/no pudimos cargar la receta/i)).toBeInTheDocument();
     });
   });
 
@@ -239,9 +212,7 @@ describe("RecipeCard", () => {
         );
       });
 
-      expect(
-        screen.getByText(/no pudimos cargar la receta/i),
-      ).toBeInTheDocument();
+      expect(screen.getByText(/no pudimos cargar la receta/i)).toBeInTheDocument();
     });
 
     it("maneja otros errores HTTP", async () => {
@@ -274,15 +245,10 @@ describe("RecipeCard", () => {
       renderRecipeCard(onRecipeLoaded);
 
       await waitFor(() => {
-        expect(onRecipeLoaded).toHaveBeenCalledWith(
-          null,
-          "Failed to fetch",
-        );
+        expect(onRecipeLoaded).toHaveBeenCalledWith(null, "Failed to fetch");
       });
 
-      expect(
-        screen.getByText(/no pudimos cargar la receta/i),
-      ).toBeInTheDocument();
+      expect(screen.getByText(/no pudimos cargar la receta/i)).toBeInTheDocument();
     });
 
     it("maneja un JSON inválido", async () => {
@@ -297,10 +263,7 @@ describe("RecipeCard", () => {
       renderRecipeCard(onRecipeLoaded);
 
       await waitFor(() => {
-        expect(onRecipeLoaded).toHaveBeenCalledWith(
-          null,
-          "Unexpected token",
-        );
+        expect(onRecipeLoaded).toHaveBeenCalledWith(null, "Unexpected token");
       });
     });
 
@@ -316,10 +279,7 @@ describe("RecipeCard", () => {
       renderRecipeCard(onRecipeLoaded);
 
       await waitFor(() => {
-        expect(onRecipeLoaded).toHaveBeenCalledWith(
-          null,
-          expect.any(String),
-        );
+        expect(onRecipeLoaded).toHaveBeenCalledWith(null, expect.any(String));
       });
     });
   });
@@ -336,9 +296,7 @@ describe("RecipeCard", () => {
         expect(onRecipeLoaded).toHaveBeenCalledTimes(1);
       });
 
-      rerender(
-        <RecipeCard onRecipeLoaded={onRecipeLoaded} />,
-      );
+      rerender(<RecipeCard onRecipeLoaded={onRecipeLoaded} />);
 
       expect(fetch).toHaveBeenCalledTimes(1);
     });
@@ -353,10 +311,7 @@ describe("RecipeCard", () => {
 
         return (
           <>
-            <button
-              type="button"
-              onClick={() => setCount((value) => value + 1)}
-            >
+            <button type="button" onClick={() => setCount((value) => value + 1)}>
               Actualizar padre
             </button>
 
@@ -404,10 +359,7 @@ describe("RecipeCard", () => {
 
         return (
           <>
-            <button
-              type="button"
-              onClick={() => setVersion((value) => value + 1)}
-            >
+            <button type="button" onClick={() => setVersion((value) => value + 1)}>
               Cambiar callback
             </button>
 

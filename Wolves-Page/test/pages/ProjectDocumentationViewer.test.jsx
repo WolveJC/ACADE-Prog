@@ -1,8 +1,5 @@
-
-
-import React from "react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 
 const mocks = vi.hoisted(() => ({
   Document: vi.fn(),
@@ -43,40 +40,27 @@ describe("ProjectDocumentationViewer", () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    windowOpenSpy = vi
-      .spyOn(window, "open")
-      .mockImplementation(() => null);
+    windowOpenSpy = vi.spyOn(window, "open").mockImplementation(() => null);
 
     resizeListenerSpy = vi.spyOn(window, "addEventListener");
 
-    mocks.Document.mockImplementation(
-      ({ file, onLoadSuccess, loading, error, children }) => (
-        <div data-testid="mock-document">
-          <span data-testid="document-file">{file}</span>
+    mocks.Document.mockImplementation(({ file, onLoadSuccess, loading, error, children }) => (
+      <div data-testid="mock-document">
+        <span data-testid="document-file">{file}</span>
 
-          <button
-            type="button"
-            onClick={() => onLoadSuccess({ numPages: 3 })}
-          >
-            Simular carga del PDF
-          </button>
+        <button type="button" onClick={() => onLoadSuccess({ numPages: 3 })}>
+          Simular carga del PDF
+        </button>
 
-          <span data-testid="document-loading">{loading}</span>
-          <span data-testid="document-error">{error}</span>
+        <span data-testid="document-loading">{loading}</span>
+        <span data-testid="document-error">{error}</span>
 
-          {children}
-        </div>
-      ),
-    );
+        {children}
+      </div>
+    ));
 
     mocks.Page.mockImplementation(
-      ({
-        pageNumber,
-        width,
-        renderAnnotationLayer,
-        renderTextLayer,
-        renderMode,
-      }) => (
+      ({ pageNumber, width, renderAnnotationLayer, renderTextLayer, renderMode }) => (
         <div
           data-testid="mock-pdf-page"
           data-page-number={pageNumber}
@@ -99,9 +83,7 @@ describe("ProjectDocumentationViewer", () => {
     it("renderiza el contenedor del visor", () => {
       renderViewer();
 
-      expect(
-        document.getElementById("pdf-container"),
-      ).toBeInTheDocument();
+      expect(document.getElementById("pdf-container")).toBeInTheDocument();
     });
 
     it("muestra el estado inicial de carga de páginas", () => {
@@ -113,17 +95,13 @@ describe("ProjectDocumentationViewer", () => {
     it("utiliza la ruta correcta del documento PDF", () => {
       renderViewer();
 
-      expect(screen.getByTestId("document-file")).toHaveTextContent(
-        DOCUMENT_PATH,
-      );
+      expect(screen.getByTestId("document-file")).toHaveTextContent(DOCUMENT_PATH);
     });
 
     it("configura el worker de PDF.js", () => {
       renderViewer();
 
-      expect(mocks.pdfjs.GlobalWorkerOptions.workerSrc).toBe(
-        "/mock-pdf-worker.mjs",
-      );
+      expect(mocks.pdfjs.GlobalWorkerOptions.workerSrc).toBe("/mock-pdf-worker.mjs");
     });
 
     it("muestra inicialmente el icono de modo oscuro", () => {
@@ -146,9 +124,7 @@ describe("ProjectDocumentationViewer", () => {
 
       expect(screen.getByText("Página 1 de 3")).toBeInTheDocument();
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-page-number", "1");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute("data-page-number", "1");
     });
 
     it("reinicia la página actual a la primera al cargar el documento", () => {
@@ -178,9 +154,7 @@ describe("ProjectDocumentationViewer", () => {
 
       const documentProps = mocks.Document.mock.calls[0][0];
 
-      expect(documentProps.loading.props.children).toBe(
-        "Cargando Reporte...",
-      );
+      expect(documentProps.loading.props.children).toBe("Cargando Reporte...");
 
       expect(documentProps.error.props.children).toBe(
         "Error al cargar el PDF. Asegúrate de que existe en /docs/.",
@@ -292,9 +266,7 @@ describe("ProjectDocumentationViewer", () => {
 
       fireEvent.click(screen.getByTestId("icon-chevron-right"));
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-page-number", "2");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute("data-page-number", "2");
     });
   });
 
@@ -320,13 +292,9 @@ describe("ProjectDocumentationViewer", () => {
 
       const container = document.getElementById("pdf-container");
 
-      fireEvent.click(
-        screen.getByTestId("icon-moon").closest("button"),
-      );
+      fireEvent.click(screen.getByTestId("icon-moon").closest("button"));
 
-      fireEvent.click(
-        screen.getByTestId("icon-sun").closest("button"),
-      );
+      fireEvent.click(screen.getByTestId("icon-sun").closest("button"));
 
       expect(container.className).toContain("libro-antiguo");
       expect(container.className).toContain("border-cafe-oscuro");
@@ -348,10 +316,7 @@ describe("ProjectDocumentationViewer", () => {
       const downloadLink = document.querySelector("a[download]");
       const currentYear = new Date().getFullYear();
 
-      expect(downloadLink).toHaveAttribute(
-        "download",
-        `reporte-proyectos-${currentYear}.pdf`,
-      );
+      expect(downloadLink).toHaveAttribute("download", `reporte-proyectos-${currentYear}.pdf`);
     });
 
     it("abre el documento en una pestaña nueva al hacer clic", () => {
@@ -361,10 +326,7 @@ describe("ProjectDocumentationViewer", () => {
 
       fireEvent.click(downloadLink);
 
-      expect(windowOpenSpy).toHaveBeenCalledWith(
-        DOCUMENT_PATH,
-        "_blank",
-      );
+      expect(windowOpenSpy).toHaveBeenCalledWith(DOCUMENT_PATH, "_blank");
     });
   });
 
@@ -372,25 +334,22 @@ describe("ProjectDocumentationViewer", () => {
     it("desactiva la capa de anotaciones", () => {
       renderViewer();
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-render-annotation-layer", "false");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute(
+        "data-render-annotation-layer",
+        "false",
+      );
     });
 
     it("activa la capa de texto", () => {
       renderViewer();
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-render-text-layer", "true");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute("data-render-text-layer", "true");
     });
 
     it("utiliza el modo de renderizado SVG", () => {
       renderViewer();
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-render-mode", "svg");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute("data-render-mode", "svg");
     });
   });
 
@@ -398,10 +357,7 @@ describe("ProjectDocumentationViewer", () => {
     it("registra un listener para el evento resize", () => {
       renderViewer();
 
-      expect(resizeListenerSpy).toHaveBeenCalledWith(
-        "resize",
-        expect.any(Function),
-      );
+      expect(resizeListenerSpy).toHaveBeenCalledWith("resize", expect.any(Function));
     });
 
     it("calcula el ancho de página descontando 48 píxeles del contenedor", () => {
@@ -411,9 +367,7 @@ describe("ProjectDocumentationViewer", () => {
 
       renderViewer();
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-width", "752");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute("data-width", "752");
 
       offsetWidthSpy.mockRestore();
     });
@@ -425,9 +379,7 @@ describe("ProjectDocumentationViewer", () => {
 
       renderViewer();
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-width", "1000");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute("data-width", "1000");
 
       offsetWidthSpy.mockRestore();
     });
@@ -439,35 +391,25 @@ describe("ProjectDocumentationViewer", () => {
 
       renderViewer();
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-width", "752");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute("data-width", "752");
 
       offsetWidthSpy.mockReturnValue(600);
 
       fireEvent(window, new Event("resize"));
 
-      expect(
-        screen.getByTestId("mock-pdf-page"),
-      ).toHaveAttribute("data-width", "552");
+      expect(screen.getByTestId("mock-pdf-page")).toHaveAttribute("data-width", "552");
 
       offsetWidthSpy.mockRestore();
     });
 
     it("retira el listener resize al desmontar", () => {
-      const removeListenerSpy = vi.spyOn(
-        window,
-        "removeEventListener",
-      );
+      const removeListenerSpy = vi.spyOn(window, "removeEventListener");
 
       const { unmount } = renderViewer();
 
       unmount();
 
-      expect(removeListenerSpy).toHaveBeenCalledWith(
-        "resize",
-        expect.any(Function),
-      );
+      expect(removeListenerSpy).toHaveBeenCalledWith("resize", expect.any(Function));
 
       removeListenerSpy.mockRestore();
     });

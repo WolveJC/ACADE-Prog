@@ -1,8 +1,8 @@
-import { Component, OnDestroy, OnInit, computed, inject, signal } from "@angular/core";
+import { Component, computed, inject, type OnDestroy, type OnInit, signal } from "@angular/core";
 import { NUTRITION_DATA } from "../../../data/nutrition";
+import type { NutrientItem, NutrientValue } from "../../../models/portfolio.models";
 import { CafeApiService } from "../../../services/cafe-api.service";
 import { NutritionBarComponent } from "../nutrition-bar/nutrition-bar.component";
-import { NutrientItem, NutrientValue } from "../../../models/portfolio.models";
 
 const CORE_MACROS = ["Calorías", "Proteínas", "Carbohidratos", "Grasas Totales"];
 
@@ -76,7 +76,7 @@ export class CafeSidebarComponent implements OnInit, OnDestroy {
         item,
         apiData: {
           quantity: info && typeof info.quantity === "number" ? info.quantity : 0,
-          unit: (info && info.unit) || item.unit,
+          unit: info?.unit || item.unit,
         },
       });
     }

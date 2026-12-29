@@ -1,11 +1,4 @@
-import React from "react";
-import {
-  render,
-  screen,
-  fireEvent,
-  act,
-  cleanup,
-} from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import NutritionBar from "../../src/components/Cafe/NutritionBar";
@@ -13,11 +6,7 @@ import NutritionBar from "../../src/components/Cafe/NutritionBar";
 // Icono de prueba: permite comprobar que el componente lo representa
 // sin depender de los paquetes de iconos de producción.
 const TestIcon = ({ className, style }) => (
-  <svg
-    data-testid="nutrition-icon"
-    className={className}
-    style={style}
-  />
+  <svg data-testid="nutrition-icon" className={className} style={style} />
 );
 
 const createStaticData = (overrides = {}) => ({
@@ -121,9 +110,7 @@ describe("NutritionBar", () => {
     it("debe utilizar el color de icono definido en staticData", () => {
       renderBar();
 
-      expect(screen.getByTestId("nutrition-icon")).toHaveClass(
-        "text-blue-500",
-      );
+      expect(screen.getByTestId("nutrition-icon")).toHaveClass("text-blue-500");
     });
 
     it("debe mantener el icono sin magnificación cuando el ratón está lejos", () => {
@@ -356,27 +343,22 @@ describe("NutritionBar", () => {
       expect(screen.getByText("25.7 g")).toBeInTheDocument();
     });
 
-    it.each(["mg", "µg"])(
-      "debe utilizar cero decimales para la unidad %s",
-      (unit) => {
-        const view = renderBar({
-          apiData: createApiData({
-            quantity: 25.678,
-            unit,
-          }),
-          isSidebarHovering: true,
-        });
+    it.each(["mg", "µg"])("debe utilizar cero decimales para la unidad %s", (unit) => {
+      const view = renderBar({
+        apiData: createApiData({
+          quantity: 25.678,
+          unit,
+        }),
+        isSidebarHovering: true,
+      });
 
-        fireEvent.mouseEnter(view.container.firstChild);
+      fireEvent.mouseEnter(view.container.firstChild);
 
-        runNextFrame(100);
-        runNextFrame(900);
+      runNextFrame(100);
+      runNextFrame(900);
 
-        expect(
-          screen.getByText(`26 ${unit}`),
-        ).toBeInTheDocument();
-      },
-    );
+      expect(screen.getByText(`26 ${unit}`)).toBeInTheDocument();
+    });
 
     it("debe reiniciar el contador cuando el ratón abandona el icono", () => {
       const view = renderBar({

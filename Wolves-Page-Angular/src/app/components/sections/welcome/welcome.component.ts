@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
-import { AvatarComponent } from "../../ui/avatar/avatar.component";
 import { TransitionService } from "../../../services/transition.service";
+import { AvatarComponent } from "../../ui/avatar/avatar.component";
 
 @Component({
   selector: "app-welcome",

@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-
+import BreadImage from "./bread_32x32.png";
+import CoffeeImage from "./coffee_32x32.png";
+import FlowerImage from "./flower_32x32.png";
+import LeafImage from "./leaf_32x32.png";
 // ICONOS
 import TrunkImage from "./wood_32x32.png";
-import LeafImage from "./leaf_32x32.png";
-import FlowerImage from "./flower_32x32.png";
-import CoffeeImage from "./coffee_32x32.png";
-import BreadImage from "./bread_32x32.png";
 
 // CONSTANTES
 const CAFE_PATH = "/cafe";
@@ -44,9 +43,7 @@ const CustomCursor = () => {
 
   // ESTADOS
   const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [cursorState, setCursorState] = useState(
-    isCafePage ? STATES.COFFEE : STATES.TRUNK
-  );
+  const [cursorState, setCursorState] = useState(isCafePage ? STATES.COFFEE : STATES.TRUNK);
   const [isSpinning, setIsSpinning] = useState(false);
 
   // ----------------------------------------------------
@@ -62,9 +59,7 @@ const CustomCursor = () => {
 
       const isFlowerTrigger = target.closest(`.${FLOWER_CLASS}`);
       const isLeafTrigger =
-        target.closest(`.${LEAF_CLASS}`) ||
-        target.closest("a") ||
-        target.closest("button");
+        target.closest(`.${LEAF_CLASS}`) || target.closest("a") || target.closest("button");
 
       if (isFlowerTrigger) setCursorState(STATES.FLOWER);
       else if (isLeafTrigger) setCursorState(STATES.LEAF);
@@ -92,9 +87,7 @@ const CustomCursor = () => {
       setIsSpinning(true);
 
       const spinTimeout = setTimeout(() => {
-        setCursorState((prev) =>
-          prev === STATES.COFFEE ? STATES.BREAD : STATES.COFFEE
-        );
+        setCursorState((prev) => (prev === STATES.COFFEE ? STATES.BREAD : STATES.COFFEE));
         setIsSpinning(false);
       }, SPIN_DURATION);
 
@@ -111,7 +104,7 @@ const CustomCursor = () => {
   // 3. DEFINICIÓN DE ICONO Y ESTILO
   // ----------------------------------------------------
   let currentIconSrc = TrunkImage;
-  let sizeClass = "w-6 h-6";
+  const sizeClass = "w-6 h-6";
   let transformEffect = "scale(1)";
   let altText = "Cursor";
 
@@ -165,11 +158,7 @@ const CustomCursor = () => {
           transition: `transform ${SPIN_DURATION}ms ease-in-out`,
         }}
       >
-        <img
-          src={currentIconSrc}
-          alt={altText}
-          className="w-full h-full object-contain"
-        />
+        <img src={currentIconSrc} alt={altText} className="w-full h-full object-contain" />
       </div>
     </div>
   );

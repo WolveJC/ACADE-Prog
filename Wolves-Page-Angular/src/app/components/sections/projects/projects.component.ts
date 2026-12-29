@@ -1,8 +1,8 @@
 import { Component, computed, inject, input } from "@angular/core";
-import { ProjectCardComponent } from "../../ui/project-card/project-card.component";
 import { PROJECTS_DATA } from "../../../data/projects";
 import { CarouselService } from "../../../services/carousel.service";
-import { PROJECTS_PAGE_SIZE, chunkProjects } from "../../../utils/chunk-projects";
+import { chunkProjects, PROJECTS_PAGE_SIZE } from "../../../utils/chunk-projects";
+import { ProjectCardComponent } from "../../ui/project-card/project-card.component";
 
 @Component({
   selector: "app-projects",
@@ -42,14 +42,12 @@ export class ProjectsComponent {
 
   private readonly pages = chunkProjects(PROJECTS_DATA, PROJECTS_PAGE_SIZE);
 
-  readonly currentPageProjects = computed(
-    () => this.pages[this.pageIndex()] || []
-  );
+  readonly currentPageProjects = computed(() => this.pages[this.pageIndex()] || []);
 
   readonly emptySlots = computed(() =>
     Array.from(
       { length: Math.max(0, PROJECTS_PAGE_SIZE - this.currentPageProjects().length) },
-      (_, i) => i
-    )
+      (_, i) => i,
+    ),
   );
 }

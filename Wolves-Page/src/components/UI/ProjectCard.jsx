@@ -1,14 +1,12 @@
-import React from "react";
-
 const ProjectCard = ({ title, imageUrl, repoLink, description, isPaused }) => {
-	return (
-		<div className="ProjectCard group relative">
-			<a
-				href={repoLink}
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label={`Ver el repositorio de ${title} en GitHub`}
-				className="
+  return (
+    <div className="ProjectCard group relative">
+      <a
+        href={repoLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ver el repositorio de ${title} en GitHub`}
+        className="
           block 
           mx-auto
 
@@ -27,14 +25,14 @@ const ProjectCard = ({ title, imageUrl, repoLink, description, isPaused }) => {
           justify-between 
           leaf-trigger
         "
-			>
-				{/* Encabezado */}
-				<div className="flex items-start space-x-4">
-					<div className="shrink-0 w-10 h-10 sm:w-12 sm:h-12">
-						<img
-							src={imageUrl}
-							alt={`Logo de ${title}`}
-							className="
+      >
+        {/* Encabezado */}
+        <div className="flex items-start space-x-4">
+          <div className="shrink-0 w-10 h-10 sm:w-12 sm:h-12">
+            <img
+              src={imageUrl}
+              alt={`Logo de ${title}`}
+              className="
                 w-full h-full 
                 object-cover 
                 rounded-md 
@@ -42,11 +40,11 @@ const ProjectCard = ({ title, imageUrl, repoLink, description, isPaused }) => {
                 group-hover:scale-105 
                 transition-transform
               "
-						/>
-					</div>
+            />
+          </div>
 
-					<h3
-						className="
+          <h3
+            className="
               text-base sm:text-lg 
               font-bold 
               text-white 
@@ -55,15 +53,15 @@ const ProjectCard = ({ title, imageUrl, repoLink, description, isPaused }) => {
               leading-tight 
               wrap-break-word
             "
-					>
-						{title}
-					</h3>
-				</div>
+          >
+            {title}
+          </h3>
+        </div>
 
-				{/* Enlace */}
-				<div className="mt-2 pt-2 border-t border-gray-700/50">
-					<span
-						className="
+        {/* Enlace */}
+        <div className="mt-2 pt-2 border-t border-gray-700/50">
+          <span
+            className="
               text-xs sm:text-sm 
               font-semibold 
               text-green-300 
@@ -71,30 +69,30 @@ const ProjectCard = ({ title, imageUrl, repoLink, description, isPaused }) => {
               transition duration-300 
               inline-flex items-center
             "
-					>
-						Ver Repositorio
-						<svg
-							aria-hidden="true"
-							className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform"
-							fill="none"
-							stroke="currentColor"
-							viewBox="0 0 24 24"
-						>
-							<path
-								strokeLinecap="round"
-								strokeLinejoin="round"
-								strokeWidth="2"
-								d="M14 5l7 7m0 0l-7 7m7-7H3"
-							/>
-						</svg>
-					</span>
-				</div>
-			</a>
+          >
+            Ver Repositorio
+            <svg
+              aria-hidden="true"
+              className="w-4 h-4 ml-1 transform group-hover:translate-x-1 transition-transform"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              />
+            </svg>
+          </span>
+        </div>
+      </a>
 
-			{/* Tooltip flotante */}
-			{isPaused && (
-				<div
-					className="
+      {/* Tooltip flotante */}
+      {isPaused && (
+        <div
+          className="
             absolute 
             bottom-full left-1/2 -translate-x-1/2 
             mb-2           
@@ -111,12 +109,12 @@ const ProjectCard = ({ title, imageUrl, repoLink, description, isPaused }) => {
             pointer-events-none 
             z-50
           "
-				>
-					{description}
-				</div>
-			)}
-		</div>
-	);
+        >
+          {description}
+        </div>
+      )}
+    </div>
+  );
 };
 
 export default ProjectCard;

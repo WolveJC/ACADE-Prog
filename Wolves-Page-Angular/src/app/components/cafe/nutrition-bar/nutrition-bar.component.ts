@@ -1,13 +1,13 @@
 import {
   Component,
-  ElementRef,
-  OnDestroy,
-  ViewChild,
   computed,
+  type ElementRef,
   input,
+  type OnDestroy,
   signal,
+  ViewChild,
 } from "@angular/core";
-import { NutrientItem, NutrientValue } from "../../../models/portfolio.models";
+import type { NutrientItem, NutrientValue } from "../../../models/portfolio.models";
 
 const INFLUENCE_RADIUS = 120;
 const MAX_SCALE = 1.6;
@@ -69,15 +69,15 @@ export class NutritionBarComponent implements OnDestroy {
   private frameId: number | null = null;
 
   private readonly maxValue = computed(() =>
-    this.apiData().unit === "kcal" ? MAX_VALUE_KCAL : MAX_VALUE_STANDARD
+    this.apiData().unit === "kcal" ? MAX_VALUE_KCAL : MAX_VALUE_STANDARD,
   );
 
   private readonly fillPercentage = computed(() =>
-    Math.min(100, (this.apiData().quantity / this.maxValue()) * 100)
+    Math.min(100, (this.apiData().quantity / this.maxValue()) * 100),
   );
 
   readonly animatedBarPercentage = computed(() =>
-    Math.min(100, (this.animatedValue() / this.maxValue()) * 100)
+    Math.min(100, (this.animatedValue() / this.maxValue()) * 100),
   );
 
   readonly barColor = computed(() => {
@@ -88,9 +88,7 @@ export class NutritionBarComponent implements OnDestroy {
     return "bg-green-500";
   });
 
-  readonly showTooltip = computed(
-    () => this.isFocused() && this.isSidebarHovering()
-  );
+  readonly showTooltip = computed(() => this.isFocused() && this.isSidebarHovering());
 
   readonly scale = computed(() => {
     const pos = this.mousePosition();

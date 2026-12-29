@@ -1,26 +1,26 @@
 import {
-  FaFireAlt,
-  FaDrumstickBite,
   FaBreadSlice,
+  FaCarrot,
+  FaDrumstickBite,
+  FaFireAlt,
   FaFish,
   FaLemon,
-  FaCarrot,
 } from "react-icons/fa";
 import {
-  GiOilDrum,
-  GiSun,
+  GiButter,
+  GiFlashlight,
+  GiFlowerEmblem,
   GiHeartOrgan,
   GiHerbsBundle,
-  GiButter,
-  GiOlive,
-  GiSunflower,
-  GiFlowerEmblem,
-  GiMilkCarton,
   GiMagnet,
-  GiSugarCane,
+  GiMilkCarton,
   GiMinerals,
-  GiFlashlight,
+  GiOilDrum,
+  GiOlive,
   GiPill,
+  GiSugarCane,
+  GiSun,
+  GiSunflower,
 } from "react-icons/gi";
 
 export const nutritionData = [

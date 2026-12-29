@@ -1,18 +1,6 @@
-import React, { StrictMode, useState } from "react";
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { StrictMode, useState } from "react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import TriviaWidget from "../../src/components/Cafe/TriviaWidget";
 
@@ -26,9 +14,7 @@ const createResponse = ({
 } = {}) => ({
   status,
   ok,
-  json: jsonError
-    ? vi.fn().mockRejectedValue(jsonError)
-    : vi.fn().mockResolvedValue(data),
+  json: jsonError ? vi.fn().mockRejectedValue(jsonError) : vi.fn().mockResolvedValue(data),
 });
 
 describe("TriviaWidget", () => {
@@ -39,9 +25,7 @@ describe("TriviaWidget", () => {
 
     vi.stubGlobal("fetch", vi.fn());
 
-    consoleError = vi
-      .spyOn(console, "error")
-      .mockImplementation(() => {});
+    consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
   });
 
   afterEach(() => {
@@ -67,9 +51,7 @@ describe("TriviaWidget", () => {
 
       render(<TriviaWidget />);
 
-      expect(
-        screen.getByText("Buscando un dato interesante..."),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Buscando un dato interesante...")).toBeInTheDocument();
     });
 
     it("realiza una solicitud al backend al montarse", async () => {
@@ -81,9 +63,7 @@ describe("TriviaWidget", () => {
         expect(fetch).toHaveBeenCalledTimes(1);
       });
 
-      expect(fetch).toHaveBeenCalledWith(
-        `${BACKEND_URL}/api/trivia`,
-      );
+      expect(fetch).toHaveBeenCalledWith(`${BACKEND_URL}/api/trivia`);
     });
   });
 
@@ -99,9 +79,7 @@ describe("TriviaWidget", () => {
 
       render(<TriviaWidget />);
 
-      expect(
-        await screen.findByText(trivia),
-      ).toBeInTheDocument();
+      expect(await screen.findByText(trivia)).toBeInTheDocument();
     });
 
     it("retira el indicador de carga después de recibir la respuesta", async () => {
@@ -109,13 +87,9 @@ describe("TriviaWidget", () => {
 
       render(<TriviaWidget />);
 
-      await screen.findByText(
-        "Los tomates son técnicamente frutas.",
-      );
+      await screen.findByText("Los tomates son técnicamente frutas.");
 
-      expect(
-        screen.queryByText("Buscando un dato interesante..."),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText("Buscando un dato interesante...")).not.toBeInTheDocument();
     });
 
     it("muestra el texto recibido sin modificarlo", async () => {
@@ -130,9 +104,7 @@ describe("TriviaWidget", () => {
       render(<TriviaWidget />);
 
       const paragraph = await screen.findByText(
-        (_content, element) =>
-          element?.tagName === "P" &&
-          element.textContent === trivia,
+        (_content, element) => element?.tagName === "P" && element.textContent === trivia,
       );
 
       expect(paragraph.textContent).toBe(trivia);
@@ -151,9 +123,7 @@ describe("TriviaWidget", () => {
       render(<TriviaWidget />);
 
       expect(
-        await screen.findByText(
-          "Ya usaste tu curiosidad del día. Vuelve más tarde.",
-        ),
+        await screen.findByText("Ya usaste tu curiosidad del día. Vuelve más tarde."),
       ).toBeInTheDocument();
     });
 
@@ -168,9 +138,7 @@ describe("TriviaWidget", () => {
       render(<TriviaWidget />);
 
       expect(
-        await screen.findByText(
-          "Curiosidad del día no disponible. Inténtalo de nuevo más tarde.",
-        ),
+        await screen.findByText("Curiosidad del día no disponible. Inténtalo de nuevo más tarde."),
       ).toBeInTheDocument();
     });
 
@@ -185,9 +153,7 @@ describe("TriviaWidget", () => {
       render(<TriviaWidget />);
 
       expect(
-        await screen.findByText(
-          "Curiosidad del día no disponible. Inténtalo de nuevo más tarde.",
-        ),
+        await screen.findByText("Curiosidad del día no disponible. Inténtalo de nuevo más tarde."),
       ).toBeInTheDocument();
     });
   });
@@ -199,9 +165,7 @@ describe("TriviaWidget", () => {
       render(<TriviaWidget />);
 
       expect(
-        await screen.findByText(
-          "Curiosidad del día no disponible. Inténtalo de nuevo más tarde.",
-        ),
+        await screen.findByText("Curiosidad del día no disponible. Inténtalo de nuevo más tarde."),
       ).toBeInTheDocument();
 
       expect(consoleError).toHaveBeenCalled();
@@ -217,9 +181,7 @@ describe("TriviaWidget", () => {
       render(<TriviaWidget />);
 
       expect(
-        await screen.findByText(
-          "Curiosidad del día no disponible. Inténtalo de nuevo más tarde.",
-        ),
+        await screen.findByText("Curiosidad del día no disponible. Inténtalo de nuevo más tarde."),
       ).toBeInTheDocument();
 
       expect(consoleError).toHaveBeenCalled();
@@ -235,9 +197,7 @@ describe("TriviaWidget", () => {
       render(<TriviaWidget />);
 
       await waitFor(() => {
-        expect(
-          screen.queryByText("Buscando un dato interesante..."),
-        ).not.toBeInTheDocument();
+        expect(screen.queryByText("Buscando un dato interesante...")).not.toBeInTheDocument();
       });
 
       // Actualmente el componente asigna undefined a trivia.
@@ -259,10 +219,7 @@ describe("TriviaWidget", () => {
 
         return (
           <>
-            <button
-              type="button"
-              onClick={() => setCount((value) => value + 1)}
-            >
+            <button type="button" onClick={() => setCount((value) => value + 1)}>
               Actualizar padre
             </button>
 
@@ -320,9 +277,7 @@ describe("TriviaWidget", () => {
 
       const { unmount } = render(<TriviaWidget />);
 
-      expect(
-        screen.getByText("Buscando un dato interesante..."),
-      ).toBeInTheDocument();
+      expect(screen.getByText("Buscando un dato interesante...")).toBeInTheDocument();
 
       expect(() => unmount()).not.toThrow();
     });

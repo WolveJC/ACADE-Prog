@@ -13,11 +13,9 @@ if (rootElement) {
     <React.StrictMode>
       {/* 3. Renderizar el componente App */}
       <App />
-    </React.StrictMode>
+    </React.StrictMode>,
   );
 } else {
   // Manejo de error simple si el elemento raíz no existe
-  console.error(
-    "No se encontró el elemento con ID 'root' para renderizar la aplicación React."
-  );
+  console.error("No se encontró el elemento con ID 'root' para renderizar la aplicación React.");
 }

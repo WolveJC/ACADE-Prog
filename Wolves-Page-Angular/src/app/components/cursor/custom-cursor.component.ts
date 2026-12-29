@@ -1,10 +1,10 @@
 import {
   Component,
-  OnDestroy,
-  OnInit,
   computed,
   effect,
   input,
+  type OnDestroy,
+  type OnInit,
   signal,
 } from "@angular/core";
 
@@ -58,11 +58,7 @@ export class CustomCursorComponent implements OnInit, OnDestroy {
 
     if (target.closest(".flower-trigger")) {
       this.cursorState.set("flower");
-    } else if (
-      target.closest(".leaf-trigger") ||
-      target.closest("a") ||
-      target.closest("button")
-    ) {
+    } else if (target.closest(".leaf-trigger") || target.closest("a") || target.closest("button")) {
       this.cursorState.set("leaf");
     } else {
       this.cursorState.set("trunk");
@@ -126,9 +122,7 @@ export class CustomCursorComponent implements OnInit, OnDestroy {
         this.cycleId = setInterval(() => {
           this.isSpinning.set(true);
           this.spinTimeout = setTimeout(() => {
-            this.cursorState.update((prev) =>
-              prev === "coffee" ? "bread" : "coffee"
-            );
+            this.cursorState.update((prev) => (prev === "coffee" ? "bread" : "coffee"));
             this.isSpinning.set(false);
           }, SPIN_DURATION);
         }, ICON_CYCLE_INTERVAL);

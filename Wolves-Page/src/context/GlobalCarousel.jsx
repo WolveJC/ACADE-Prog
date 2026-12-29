@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from "react";
+import { createContext, useContext } from "react";
 import useCarousel from "../hooks/useCarousel";
 
 // 1. Creamos el Contexto
@@ -9,9 +9,7 @@ export const useCarouselContext = () => {
   const context = useContext(CarouselContext);
   if (!context) {
     // Mensaje de error útil si "alguien" olvida el Provider
-    throw new Error(
-      "useCarouselContext debe usarse dentro de un CarouselProvider"
-    );
+    throw new Error("useCarouselContext debe usarse dentro de un CarouselProvider");
   }
   return context;
 };
@@ -21,11 +19,7 @@ export const useCarouselContext = () => {
 // MainContent.jsx (Welcome + páginas de proyectos + AboutMe). App.jsx lo
 // calcula con getUniqueSectionsCount() y lo pasa aquí; los defaults (6/3)
 // solo son un respaldo por si algún día el Provider se usa sin ese prop.
-export const CarouselProvider = ({
-  children,
-  totalSlides = 6,
-  totalUniqueSlides = 3,
-}) => {
+export const CarouselProvider = ({ children, totalSlides = 6, totalUniqueSlides = 3 }) => {
   // Antes: useCarousel(5, 40) ignoraba totalUniqueSlides por completo,
   // por eso el hook seguía con su propio "% 3" hardcodeado internamente.
   const carouselData = useCarousel(5, 40, totalUniqueSlides);
@@ -36,9 +30,5 @@ export const CarouselProvider = ({
       totalUniqueSlides,
     };
 
-  return (
-    <CarouselContext.Provider value={value}>
-      {children}
-    </CarouselContext.Provider>
-  );
+  return <CarouselContext.Provider value={value}>{children}</CarouselContext.Provider>;
 };

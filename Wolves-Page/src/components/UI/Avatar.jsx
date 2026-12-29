@@ -1,4 +1,3 @@
-import React from "react";
 import avatarImg from "../../assets/avatar.webp";
 
 const Avatar = ({ size = "large", className = "" }) => {
@@ -18,8 +17,7 @@ const Avatar = ({ size = "large", className = "" }) => {
   };
 
   // Hover más suave en modo small (para no romper el header)
-  const hoverEffect =
-    size === "small" ? "hover:scale-[1.03]" : "hover:scale-105";
+  const hoverEffect = size === "small" ? "hover:scale-[1.03]" : "hover:scale-105";
 
   return (
     <img

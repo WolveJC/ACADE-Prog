@@ -1,14 +1,14 @@
 import {
-  AfterViewInit,
+  type AfterViewInit,
   Component,
-  ElementRef,
-  OnDestroy,
-  ViewChild,
   computed,
+  type ElementRef,
+  type OnDestroy,
   signal,
+  ViewChild,
 } from "@angular/core";
-import * as pdfjsLib from "pdfjs-dist";
 import type { PDFDocumentProxy } from "pdfjs-dist";
+import * as pdfjsLib from "pdfjs-dist";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
@@ -105,9 +105,7 @@ const DOCUMENT_PATH = "/docs/doc_proj.pdf";
     </div>
   `,
 })
-export class ProjectDocumentationViewerComponent
-  implements AfterViewInit, OnDestroy
-{
+export class ProjectDocumentationViewerComponent implements AfterViewInit, OnDestroy {
   @ViewChild("pdfContainer") private containerRef?: ElementRef<HTMLElement>;
   @ViewChild("pdfCanvas") private canvasRef?: ElementRef<HTMLCanvasElement>;
 
@@ -123,7 +121,7 @@ export class ProjectDocumentationViewerComponent
   readonly themeClasses = computed(() =>
     this.isDarkMode()
       ? "bg-gray-900 text-gray-100 border-gray-700"
-      : "libro-antiguo border-cafe-oscuro"
+      : "libro-antiguo border-cafe-oscuro",
   );
 
   private pdfDoc: PDFDocumentProxy | null = null;
@@ -142,9 +140,7 @@ export class ProjectDocumentationViewerComponent
       await this.renderCurrentPage();
     } catch {
       this.isLoading.set(false);
-      this.errorMessage.set(
-        "Error al cargar el PDF. Asegúrate de que existe en /docs/."
-      );
+      this.errorMessage.set("Error al cargar el PDF. Asegúrate de que existe en /docs/.");
     }
   }
 

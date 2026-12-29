@@ -1,5 +1,4 @@
-
-import React, { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNutritionContext } from "../../context/NutritionContext";
 import { nutritionData as staticNutritionData } from "../../data/nutrition"; // Datos estáticos
 import NutritionBar from "./NutritionBar";
@@ -15,13 +14,10 @@ const B_COMPLEX_NAMES = new Set([
   "Vitamina B12",
 ]);
 
-const B_COMPLEX_ICON = staticNutritionData.find(
-  (item) => item.name === "Vitamina B1",
-)?.Icon;
+const B_COMPLEX_ICON = staticNutritionData.find((item) => item.name === "Vitamina B1")?.Icon;
 
 const CafeSidebar = () => {
-  const { nutritionData, isNutritionLoading, nutritionError } =
-    useNutritionContext();
+  const { nutritionData, isNutritionLoading, nutritionError } = useNutritionContext();
   const sidebarRef = useRef(null);
 
   // Mismo patrón de tracking de mouse que Sidebar.jsx (Bosque) usa para
@@ -99,9 +95,7 @@ const CafeSidebar = () => {
 
       const apiData = {
         quantity:
-          nutrientInfo && typeof nutrientInfo.quantity === "number"
-            ? nutrientInfo.quantity
-            : 0,
+          nutrientInfo && typeof nutrientInfo.quantity === "number" ? nutrientInfo.quantity : 0,
         unit: (nutrientInfo && nutrientInfo.unit) || item.unit,
       };
 
@@ -117,9 +111,7 @@ const CafeSidebar = () => {
       );
     };
 
-    const regularNutrients = staticNutritionData.filter(
-      (item) => !B_COMPLEX_NAMES.has(item.name),
-    );
+    const regularNutrients = staticNutritionData.filter((item) => !B_COMPLEX_NAMES.has(item.name));
 
     const bVitaminBars = staticNutritionData
       .filter((item) => B_COMPLEX_NAMES.has(item.name))
@@ -134,6 +126,7 @@ const CafeSidebar = () => {
         {regularNutrients.map(renderNutritionBar)}
 
         {bVitaminBars.length > 0 && (
+          /* biome-ignore lint/a11y/noStaticElementInteractions: contenedor visual para animación hover del grupo B */
           <div
             className="w-full"
             onMouseEnter={() => setIsBGroupHovered(true)}
@@ -153,22 +146,13 @@ const CafeSidebar = () => {
               onFocus={() => setIsBGroupHovered(true)}
               onBlur={() => setIsBGroupHovered(false)}
             >
-              {BComplexIcon && (
-                <BComplexIcon className="text-blue-400 text-xl" />
-              )}
-              <span className="text-sm font-semibold text-pan-tostado">
-                Complejo B
-              </span>
-              <span className="text-xs text-pan-tostado">
-                {isBGroupOpen ? "▲" : "▼"}
-              </span>
+              {BComplexIcon && <BComplexIcon className="text-blue-400 text-xl" />}
+              <span className="text-sm font-semibold text-pan-tostado">Complejo B</span>
+              <span className="text-xs text-pan-tostado">{isBGroupOpen ? "▲" : "▼"}</span>
             </button>
 
             {isBGroupOpen && (
-              <div
-                id="b-complex-grid"
-                className="grid grid-cols-4 gap-x-1 gap-y-1 py-2"
-              >
+              <div id="b-complex-grid" className="grid grid-cols-4 gap-x-1 gap-y-1 py-2">
                 {bVitaminBars}
               </div>
             )}
@@ -179,6 +163,7 @@ const CafeSidebar = () => {
   };
 
   return (
+    /* biome-ignore lint/a11y/noStaticElementInteractions: contenedor visual para animación hover del grupo B */
     <div
       ref={sidebarRef}
       className="
@@ -190,9 +175,7 @@ const CafeSidebar = () => {
       onMouseEnter={() => setIsSidebarHovering(true)}
       onMouseLeave={() => setIsSidebarHovering(false)}
     >
-      <h3 className="text-xl font-serif font-bold text-pan-tostado mb-4 text-center">
-        Nutrición
-      </h3>
+      <h3 className="text-xl font-serif font-bold text-pan-tostado mb-4 text-center">Nutrición</h3>
       {renderContent()}
     </div>
   );

@@ -1,16 +1,7 @@
-
-import React from "react";
-import {
-  render,
-  screen,
-  fireEvent,
-  act,
-  cleanup,
-} from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import CafeSidebar from "../../src/components/Cafe/CafeSidebar";
-import NutritionBar from "../../src/components/Cafe/NutritionBar";
 import { useNutritionContext } from "../../src/context/NutritionContext";
 import { nutritionData } from "../../src/data/nutrition";
 
@@ -94,9 +85,7 @@ describe("CafeSidebar", () => {
     it("debe mostrar el título de nutrición", () => {
       render(<CafeSidebar />);
 
-      expect(
-        screen.getByRole("heading", { name: "Nutrición" }),
-      ).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: "Nutrición" })).toBeInTheDocument();
     });
 
     it("debe mostrar el estado de carga cuando está cargando", () => {
@@ -121,9 +110,7 @@ describe("CafeSidebar", () => {
       render(<CafeSidebar />);
 
       expect(screen.getByText("Cargando...")).toBeInTheDocument();
-      expect(
-        screen.queryByText("No hay datos de nutrición disponibles."),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByText("No hay datos de nutrición disponibles.")).not.toBeInTheDocument();
       expect(screen.queryAllByTestId("nutrition-bar")).toHaveLength(0);
     });
 
@@ -135,9 +122,7 @@ describe("CafeSidebar", () => {
 
       render(<CafeSidebar />);
 
-      expect(
-        screen.getByText("No hay datos de nutrición disponibles."),
-      ).toBeInTheDocument();
+      expect(screen.getByText("No hay datos de nutrición disponibles.")).toBeInTheDocument();
     });
 
     it("debe mostrar el mensaje de ausencia de datos si no hay error", () => {
@@ -167,9 +152,7 @@ describe("CafeSidebar", () => {
 
       render(<CafeSidebar />);
 
-      expect(screen.getAllByTestId("nutrition-bar")).toHaveLength(
-        nutritionData.length,
-      );
+      expect(screen.getAllByTestId("nutrition-bar")).toHaveLength(nutritionData.length);
     });
 
     it("debe relacionar cada nutriente con su clave normalizada", () => {
@@ -184,7 +167,9 @@ describe("CafeSidebar", () => {
 
       for (const item of nutritionData) {
         const nutrientKey = item.name.replace(/\s+/g, "");
-        const bar = screen.getAllByTestId("nutrition-bar").find((element) => element.dataset.name === item.name);
+        const bar = screen
+          .getAllByTestId("nutrition-bar")
+          .find((element) => element.dataset.name === item.name);
 
         expect(bar).toBeDefined();
 
@@ -192,10 +177,7 @@ describe("CafeSidebar", () => {
           "data-quantity",
           String(normalizedData.totalNutrients[nutrientKey].quantity),
         );
-        expect(bar).toHaveAttribute(
-          "data-unit",
-          normalizedData.totalNutrients[nutrientKey].unit,
-        );
+        expect(bar).toHaveAttribute("data-unit", normalizedData.totalNutrients[nutrientKey].unit);
       }
     });
 
@@ -208,7 +190,10 @@ describe("CafeSidebar", () => {
       render(<CafeSidebar />);
 
       for (const item of nutritionData) {
-        const bar = screen.getAllByTestId("nutrition-bar").find((element) => element.dataset.name === item.name);  expect(bar).toBeDefined();
+        const bar = screen
+          .getAllByTestId("nutrition-bar")
+          .find((element) => element.dataset.name === item.name);
+        expect(bar).toBeDefined();
 
         expect(bar).toHaveAttribute("data-icon-color", item.iconColor);
       }
@@ -224,17 +209,15 @@ describe("CafeSidebar", () => {
 
       render(<CafeSidebar />);
 
-      const coreMacros = [
-        "Calorías",
-        "Proteínas",
-        "Carbohidratos",
-        "Grasas Totales",
-      ];
+      const coreMacros = ["Calorías", "Proteínas", "Carbohidratos", "Grasas Totales"];
 
       expect(screen.getAllByTestId("nutrition-bar")).toHaveLength(4);
 
       for (const name of coreMacros) {
-        const bar = screen.getAllByTestId("nutrition-bar").find((element) => element.dataset.name === item.name);  expect(bar).toBeDefined();
+        const bar = screen
+          .getAllByTestId("nutrition-bar")
+          .find((element) => element.dataset.name === item.name);
+        expect(bar).toBeDefined();
 
         expect(bar).toHaveAttribute("data-quantity", "0");
       }
@@ -252,13 +235,9 @@ describe("CafeSidebar", () => {
 
       render(<CafeSidebar />);
 
-      expect(
-        screen.queryByTestId("nutrition-bar", { name: "Fibra" }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByTestId("nutrition-bar", { name: "Fibra" })).not.toBeInTheDocument();
 
-      expect(screen.getAllByTestId("nutrition-bar")).toHaveLength(
-        nutritionData.length - 1,
-      );
+      expect(screen.getAllByTestId("nutrition-bar")).toHaveLength(nutritionData.length - 1);
     });
 
     it("debe utilizar la unidad del backend cuando está disponible", () => {
@@ -276,7 +255,10 @@ describe("CafeSidebar", () => {
 
       render(<CafeSidebar />);
 
-      const bar = screen.getAllByTestId("nutrition-bar").find((element) => element.dataset.name === item.name);  expect(bar).toBeDefined();
+      const bar = screen
+        .getAllByTestId("nutrition-bar")
+        .find((element) => element.dataset.name === item.name);
+      expect(bar).toBeDefined();
 
       expect(bar).toHaveAttribute("data-quantity", "25");
       expect(bar).toHaveAttribute("data-unit", "mg");
@@ -297,11 +279,12 @@ describe("CafeSidebar", () => {
 
       render(<CafeSidebar />);
 
-      const protein = nutritionData.find(
-        (item) => item.name === "Proteínas",
-      );
+      const protein = nutritionData.find((item) => item.name === "Proteínas");
 
-      const bar = screen.getAllByTestId("nutrition-bar").find((element) => element.dataset.name === item.name);  expect(bar).toBeDefined();
+      const bar = screen
+        .getAllByTestId("nutrition-bar")
+        .find((element) => element.dataset.name === item.name);
+      expect(bar).toBeDefined();
 
       expect(bar).toHaveAttribute("data-unit", protein.unit);
     });
@@ -321,7 +304,10 @@ describe("CafeSidebar", () => {
 
       render(<CafeSidebar />);
 
-      const bar = screen.getAllByTestId("nutrition-bar").find((element) => element.dataset.name === item.name);  expect(bar).toBeDefined();
+      const bar = screen
+        .getAllByTestId("nutrition-bar")
+        .find((element) => element.dataset.name === item.name);
+      expect(bar).toBeDefined();
 
       expect(bar).toHaveAttribute("data-quantity", "0");
     });
@@ -405,10 +391,7 @@ describe("CafeSidebar", () => {
 
       unmount();
 
-      expect(removeListener).toHaveBeenCalledWith(
-        "mousemove",
-        expect.any(Function),
-      );
+      expect(removeListener).toHaveBeenCalledWith("mousemove", expect.any(Function));
     });
 
     it("debe cancelar un frame pendiente al desmontarse", () => {

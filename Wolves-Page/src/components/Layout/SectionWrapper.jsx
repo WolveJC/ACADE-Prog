@@ -1,10 +1,8 @@
-import React from "react";
-
 const SectionWrapper = ({
   children,
   mode = "default", // "default" | "center" | "panel"
 }) => {
-const base = `
+  const base = `
   shrink-0 
   w-screen 
   h-full 
@@ -17,7 +15,6 @@ const base = `
   border-x 
   border-gray-700/50
 `;
-
 
   const modes = {
     default: "flex flex-col justify-start",

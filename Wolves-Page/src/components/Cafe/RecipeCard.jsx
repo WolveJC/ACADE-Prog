@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BACKEND_URL } from "../../config/api";
 
 // Antes: fetch directo a TheMealDB desde el navegador. Ahora pasa por

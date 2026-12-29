@@ -1,7 +1,6 @@
-import React from "react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, cleanup } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import ContactPage from "../../src/pages/ContactPage";
 
@@ -108,26 +107,17 @@ describe("ContactPage", () => {
 
       const form = document.querySelector("form");
 
-      expect(form).toHaveAttribute(
-        "action",
-        expect.stringMatching(/^https:\/\/formsubmit\.co\//),
-      );
+      expect(form).toHaveAttribute("action", expect.stringMatching(/^https:\/\/formsubmit\.co\//));
     });
 
     it("contiene los tres campos de entrada esperados", () => {
       renderContactPage();
 
-      expect(
-        screen.getByPlaceholderText("Tu Nombre"),
-      ).toBeInTheDocument();
+      expect(screen.getByPlaceholderText("Tu Nombre")).toBeInTheDocument();
 
-      expect(
-        screen.getByPlaceholderText("Tu Correo Electrónico"),
-      ).toBeInTheDocument();
+      expect(screen.getByPlaceholderText("Tu Correo Electrónico")).toBeInTheDocument();
 
-      expect(
-        screen.getByPlaceholderText("Cuéntame sobre tu idea..."),
-      ).toBeInTheDocument();
+      expect(screen.getByPlaceholderText("Cuéntame sobre tu idea...")).toBeInTheDocument();
     });
 
     it("configura el campo de nombre como texto obligatorio", () => {
@@ -143,9 +133,7 @@ describe("ContactPage", () => {
     it("configura el campo de correo como email obligatorio", () => {
       renderContactPage();
 
-      const emailInput = screen.getByPlaceholderText(
-        "Tu Correo Electrónico",
-      );
+      const emailInput = screen.getByPlaceholderText("Tu Correo Electrónico");
 
       expect(emailInput).toHaveAttribute("type", "email");
       expect(emailInput).toHaveAttribute("name", "email");
@@ -155,9 +143,7 @@ describe("ContactPage", () => {
     it("configura el mensaje como un área de texto obligatoria", () => {
       renderContactPage();
 
-      const messageInput = screen.getByPlaceholderText(
-        "Cuéntame sobre tu idea...",
-      );
+      const messageInput = screen.getByPlaceholderText("Cuéntame sobre tu idea...");
 
       expect(messageInput.tagName).toBe("TEXTAREA");
       expect(messageInput).toHaveAttribute("name", "message");
@@ -168,15 +154,11 @@ describe("ContactPage", () => {
     it("incluye el asunto oculto del mensaje", () => {
       renderContactPage();
 
-      const subjectInput = document.querySelector(
-        'input[name="_subject"]',
-      );
+      const subjectInput = document.querySelector('input[name="_subject"]');
 
       expect(subjectInput).toBeInTheDocument();
       expect(subjectInput).toHaveAttribute("type", "hidden");
-      expect(subjectInput).toHaveValue(
-        "Nuevo mensaje desde Wolves-Page",
-      );
+      expect(subjectInput).toHaveValue("Nuevo mensaje desde Wolves-Page");
     });
 
     it("configura el botón como submit", () => {
@@ -194,9 +176,7 @@ describe("ContactPage", () => {
     it("establece el título de la página mediante usePageTitle", () => {
       renderContactPage();
 
-      expect(mocks.usePageTitle).toHaveBeenCalledWith(
-        "WolveJC | Contacto",
-      );
+      expect(mocks.usePageTitle).toHaveBeenCalledWith("WolveJC | Contacto");
 
       expect(mocks.usePageTitle).toHaveBeenCalledTimes(1);
     });

@@ -1,329 +1,323 @@
-import React, { createRef, forwardRef, useImperativeHandle } from "react";
-import { render, screen, act, cleanup } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { createRef, forwardRef, useImperativeHandle } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import useCarousel from "../../src/hooks/useCarousel";
 
 // Componente auxiliar para montar el hook sobre un elemento DOM real.
 const Harness = forwardRef(function Harness(
-	{ baseScrollSpeed = 3, intervalTime = 40, totalUniqueSlides = 3 },
-	ref,
+  { baseScrollSpeed = 3, intervalTime = 40, totalUniqueSlides = 3 },
+  ref,
 ) {
-	const api = useCarousel(baseScrollSpeed, intervalTime, totalUniqueSlides);
+  const api = useCarousel(baseScrollSpeed, intervalTime, totalUniqueSlides);
 
-	useImperativeHandle(ref, () => api, [api]);
+  useImperativeHandle(ref, () => api, [api]);
 
-	return <div ref={api.carouselRef} data-testid="carousel" />;
+  return <div ref={api.carouselRef} data-testid="carousel" />;
 });
 
 // Monta el carrusel y devuelve acceso a su elemento y API.
-const createCarousel = ({
-	baseScrollSpeed = 3,
-	intervalTime = 40,
-	totalUniqueSlides = 3,
-} = {}) => {
-	const apiRef = createRef();
+const createCarousel = ({ baseScrollSpeed = 3, intervalTime = 40, totalUniqueSlides = 3 } = {}) => {
+  const apiRef = createRef();
 
-	render(
-		<Harness
-			ref={apiRef}
-			baseScrollSpeed={baseScrollSpeed}
-			intervalTime={intervalTime}
-			totalUniqueSlides={totalUniqueSlides}
-		/>,
-	);
+  render(
+    <Harness
+      ref={apiRef}
+      baseScrollSpeed={baseScrollSpeed}
+      intervalTime={intervalTime}
+      totalUniqueSlides={totalUniqueSlides}
+    />,
+  );
 
-	const element = screen.getByTestId("carousel");
+  const element = screen.getByTestId("carousel");
 
-	Object.defineProperty(element, "scrollWidth", {
-		configurable: true,
-		value: 600,
-	});
+  Object.defineProperty(element, "scrollWidth", {
+    configurable: true,
+    value: 600,
+  });
 
-	return {
-		element,
-		get api() {
-			return apiRef.current;
-		},
-	};
+  return {
+    element,
+    get api() {
+      return apiRef.current;
+    },
+  };
 };
 
 describe("useCarousel", () => {
-	beforeEach(() => {
-		vi.useFakeTimers();
+  beforeEach(() => {
+    vi.useFakeTimers();
 
-		Object.defineProperty(window, "innerWidth", {
-			configurable: true,
-			writable: true,
-			value: 100,
-		});
+    Object.defineProperty(window, "innerWidth", {
+      configurable: true,
+      writable: true,
+      value: 100,
+    });
 
-		Object.defineProperty(window, "scrollY", {
-			configurable: true,
-			writable: true,
-			value: 0,
-		});
-	});
+    Object.defineProperty(window, "scrollY", {
+      configurable: true,
+      writable: true,
+      value: 0,
+    });
+  });
 
-	afterEach(() => {
-		cleanup();
-		vi.clearAllTimers();
-		vi.useRealTimers();
-		vi.restoreAllMocks();
-	});
+  afterEach(() => {
+    cleanup();
+    vi.clearAllTimers();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
 
-	it("inicia con los valores predeterminados", () => {
-		const { api } = createCarousel();
+  it("inicia con los valores predeterminados", () => {
+    const { api } = createCarousel();
 
-		expect(api.isPaused).toBe(false);
-		expect(api.currentSpeed).toBe(3);
-		expect(api.currentSlideIndex).toBe(0);
-	});
+    expect(api.isPaused).toBe(false);
+    expect(api.currentSpeed).toBe(3);
+    expect(api.currentSlideIndex).toBe(0);
+  });
 
-	it("avanza automáticamente según la velocidad base", () => {
-		const { element } = createCarousel({
-			baseScrollSpeed: 3,
-			intervalTime: 40,
-		});
+  it("avanza automáticamente según la velocidad base", () => {
+    const { element } = createCarousel({
+      baseScrollSpeed: 3,
+      intervalTime: 40,
+    });
 
-		act(() => {
-			vi.advanceTimersByTime(120);
-		});
+    act(() => {
+      vi.advanceTimersByTime(120);
+    });
 
-		expect(element.scrollLeft).toBe(9);
-	});
+    expect(element.scrollLeft).toBe(9);
+  });
 
-	it("detiene el desplazamiento cuando se pausa", () => {
-		const { api, element } = createCarousel();
+  it("detiene el desplazamiento cuando se pausa", () => {
+    const { api, element } = createCarousel();
 
-		act(() => {
-			api.togglePause();
-		});
+    act(() => {
+      api.togglePause();
+    });
 
-		expect(api.isPaused).toBe(true);
+    expect(api.isPaused).toBe(true);
 
-		act(() => {
-			vi.advanceTimersByTime(200);
-		});
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
 
-		expect(element.scrollLeft).toBe(0);
-	});
+    expect(element.scrollLeft).toBe(0);
+  });
 
-	it("reanuda el desplazamiento después de quitar la pausa", () => {
-		const { api, element } = createCarousel();
+  it("reanuda el desplazamiento después de quitar la pausa", () => {
+    const { api, element } = createCarousel();
 
-		act(() => {
-			api.togglePause();
-			api.togglePause();
-		});
+    act(() => {
+      api.togglePause();
+      api.togglePause();
+    });
 
-		expect(api.isPaused).toBe(false);
+    expect(api.isPaused).toBe(false);
 
-		act(() => {
-			vi.advanceTimersByTime(120);
-		});
+    act(() => {
+      vi.advanceTimersByTime(120);
+    });
 
-		expect(element.scrollLeft).toBe(9);
-	});
+    expect(element.scrollLeft).toBe(9);
+  });
 
-	it("acelera hacia adelante al recibir dirección positiva", () => {
-		const { api, element } = createCarousel();
+  it("acelera hacia adelante al recibir dirección positiva", () => {
+    const { api, element } = createCarousel();
 
-		act(() => {
-			api.startAcceleration(1);
-		});
+    act(() => {
+      api.startAcceleration(1);
+    });
 
-		expect(api.currentSpeed).toBe(15);
+    expect(api.currentSpeed).toBe(15);
 
-		act(() => {
-			vi.advanceTimersByTime(120);
-		});
+    act(() => {
+      vi.advanceTimersByTime(120);
+    });
 
-		expect(element.scrollLeft).toBe(45);
-	});
+    expect(element.scrollLeft).toBe(45);
+  });
 
-	it("acelera hacia atrás al recibir dirección negativa", () => {
-		const { api, element } = createCarousel();
+  it("acelera hacia atrás al recibir dirección negativa", () => {
+    const { api, element } = createCarousel();
 
-		element.scrollLeft = 100;
+    element.scrollLeft = 100;
 
-		act(() => {
-			api.startAcceleration(-1);
-		});
+    act(() => {
+      api.startAcceleration(-1);
+    });
 
-		expect(api.currentSpeed).toBe(15);
+    expect(api.currentSpeed).toBe(15);
 
-		act(() => {
-			vi.advanceTimersByTime(120);
-		});
+    act(() => {
+      vi.advanceTimersByTime(120);
+    });
 
-		expect(element.scrollLeft).toBe(55);
-	});
+    expect(element.scrollLeft).toBe(55);
+  });
 
-	it("detiene la aceleración y recupera la velocidad base", () => {
-		const { api } = createCarousel();
+  it("detiene la aceleración y recupera la velocidad base", () => {
+    const { api } = createCarousel();
 
-		act(() => {
-			api.startAcceleration(1);
-		});
+    act(() => {
+      api.startAcceleration(1);
+    });
 
-		expect(api.currentSpeed).toBe(15);
+    expect(api.currentSpeed).toBe(15);
 
-		act(() => {
-			api.stopAcceleration();
-		});
+    act(() => {
+      api.stopAcceleration();
+    });
 
-		expect(api.currentSpeed).toBe(3);
-	});
+    expect(api.currentSpeed).toBe(3);
+  });
 
-	it("reinicia el desplazamiento al inicio al alcanzar la mitad del ancho hacia adelante", () => {
-		const { element } = createCarousel({
-			baseScrollSpeed: 3,
-			intervalTime: 40,
-		});
+  it("reinicia el desplazamiento al inicio al alcanzar la mitad del ancho hacia adelante", () => {
+    const { element } = createCarousel({
+      baseScrollSpeed: 3,
+      intervalTime: 40,
+    });
 
-		element.scrollLeft = 298;
+    element.scrollLeft = 298;
 
-		act(() => {
-			vi.advanceTimersByTime(40);
-		});
+    act(() => {
+      vi.advanceTimersByTime(40);
+    });
 
-		expect(element.scrollLeft).toBe(0);
-	});
+    expect(element.scrollLeft).toBe(0);
+  });
 
-	it("salta a la mitad del carrusel al alcanzar el inicio desplazándose hacia atrás", () => {
-		const { api, element } = createCarousel();
+  it("salta a la mitad del carrusel al alcanzar el inicio desplazándose hacia atrás", () => {
+    const { api, element } = createCarousel();
 
-		element.scrollLeft = 2;
+    element.scrollLeft = 2;
 
-		act(() => {
-			api.startAcceleration(-1);
-			vi.advanceTimersByTime(40);
-		});
+    act(() => {
+      api.startAcceleration(-1);
+      vi.advanceTimersByTime(40);
+    });
 
-		expect(element.scrollLeft).toBe(300);
-	});
+    expect(element.scrollLeft).toBe(300);
+  });
 
-	it("incrementa la velocidad según la posición del scroll vertical", () => {
-		const { element, api } = createCarousel();
+  it("incrementa la velocidad según la posición del scroll vertical", () => {
+    const { element, api } = createCarousel();
 
-		act(() => {
-			window.scrollY = 100;
-			window.dispatchEvent(new Event("scroll"));
-		});
+    act(() => {
+      window.scrollY = 100;
+      window.dispatchEvent(new Event("scroll"));
+    });
 
-		expect(api.currentSpeed).toBeCloseTo(4.5);
+    expect(api.currentSpeed).toBeCloseTo(4.5);
 
-		act(() => {
-			vi.advanceTimersByTime(40);
-		});
+    act(() => {
+      vi.advanceTimersByTime(40);
+    });
 
-		expect(element.scrollLeft).toBeCloseTo(4.5);
-	});
+    expect(element.scrollLeft).toBeCloseTo(4.5);
+  });
 
-	it("limita el multiplicador de velocidad a 5", () => {
-		const { api } = createCarousel();
+  it("limita el multiplicador de velocidad a 5", () => {
+    const { api } = createCarousel();
 
-		act(() => {
-			window.scrollY = 10000;
-			window.dispatchEvent(new Event("scroll"));
-		});
+    act(() => {
+      window.scrollY = 10000;
+      window.dispatchEvent(new Event("scroll"));
+    });
 
-		expect(api.currentSpeed).toBe(15);
-	});
+    expect(api.currentSpeed).toBe(15);
+  });
 
-	it("no reduce la velocidad base cuando el multiplicador es menor que 1", () => {
-		const { api } = createCarousel();
+  it("no reduce la velocidad base cuando el multiplicador es menor que 1", () => {
+    const { api } = createCarousel();
 
-		act(() => {
-			window.scrollY = -10;
-			window.dispatchEvent(new Event("scroll"));
-		});
+    act(() => {
+      window.scrollY = -10;
+      window.dispatchEvent(new Event("scroll"));
+    });
 
-		expect(api.currentSpeed).toBe(3);
-	});
+    expect(api.currentSpeed).toBe(3);
+  });
 
-	it("actualiza el índice al llegar al centro de una diapositiva", () => {
-		const { api, element } = createCarousel();
+  it("actualiza el índice al llegar al centro de una diapositiva", () => {
+    const { api, element } = createCarousel();
 
-		act(() => {
-			element.scrollLeft = 60;
-			element.dispatchEvent(new Event("scroll"));
-		});
+    act(() => {
+      element.scrollLeft = 60;
+      element.dispatchEvent(new Event("scroll"));
+    });
 
-		expect(api.currentSlideIndex).toBe(1);
-	});
+    expect(api.currentSlideIndex).toBe(1);
+  });
 
-	it("calcula el índice usando el total de diapositivas únicas", () => {
-		const { api, element } = createCarousel({
-			totalUniqueSlides: 3,
-		});
+  it("calcula el índice usando el total de diapositivas únicas", () => {
+    const { api, element } = createCarousel({
+      totalUniqueSlides: 3,
+    });
 
-		act(() => {
-			element.scrollLeft = 260;
-			element.dispatchEvent(new Event("scroll"));
-		});
+    act(() => {
+      element.scrollLeft = 260;
+      element.dispatchEvent(new Event("scroll"));
+    });
 
-		expect(api.currentSlideIndex).toBe(0);
-	});
+    expect(api.currentSlideIndex).toBe(0);
+  });
 
-	it("evita errores cuando el total de diapositivas es cero", () => {
-		const { api, element } = createCarousel({
-			totalUniqueSlides: 0,
-		});
+  it("evita errores cuando el total de diapositivas es cero", () => {
+    const { api, element } = createCarousel({
+      totalUniqueSlides: 0,
+    });
 
-		act(() => {
-			element.scrollLeft = 150;
-			element.dispatchEvent(new Event("scroll"));
-		});
+    act(() => {
+      element.scrollLeft = 150;
+      element.dispatchEvent(new Event("scroll"));
+    });
 
-		expect(api.currentSlideIndex).toBe(0);
-	});
+    expect(api.currentSlideIndex).toBe(0);
+  });
 
-	it("limpia el intervalo al desmontar el carrusel", () => {
-		const clearIntervalSpy = vi.spyOn(globalThis, "clearInterval");
+  it("limpia el intervalo al desmontar el carrusel", () => {
+    const clearIntervalSpy = vi.spyOn(globalThis, "clearInterval");
 
-		const { unmount } = render(<Harness />);
+    const { unmount } = render(<Harness />);
 
-		expect(clearIntervalSpy).not.toHaveBeenCalled();
+    expect(clearIntervalSpy).not.toHaveBeenCalled();
 
-		unmount();
+    unmount();
 
-		expect(clearIntervalSpy).toHaveBeenCalled();
-	});
+    expect(clearIntervalSpy).toHaveBeenCalled();
+  });
 
-	it("elimina el listener de scroll al desmontar el carrusel", () => {
-		const { element } = createCarousel();
+  it("elimina el listener de scroll al desmontar el carrusel", () => {
+    const { element } = createCarousel();
 
-		const addListenerSpy = vi.spyOn(element, "addEventListener");
-		const removeListenerSpy = vi.spyOn(element, "removeEventListener");
+    const addListenerSpy = vi.spyOn(element, "addEventListener");
+    const removeListenerSpy = vi.spyOn(element, "removeEventListener");
 
-		// El listener ya fue registrado durante el montaje.
-		// Montamos otro carrusel para observar el registro desde el principio.
-		cleanup();
+    // El listener ya fue registrado durante el montaje.
+    // Montamos otro carrusel para observar el registro desde el principio.
+    cleanup();
 
-		const apiRef = createRef();
+    const apiRef = createRef();
 
-		render(<Harness ref={apiRef} />);
+    render(<Harness ref={apiRef} />);
 
-		const mountedElement = screen.getByTestId("carousel");
+    const mountedElement = screen.getByTestId("carousel");
 
-		const addSpy = vi.spyOn(mountedElement, "addEventListener");
-		const removeSpy = vi.spyOn(mountedElement, "removeEventListener");
+    const addSpy = vi.spyOn(mountedElement, "addEventListener");
+    const removeSpy = vi.spyOn(mountedElement, "removeEventListener");
 
-		const scrollRegistration = addSpy.mock.calls.find(
-			([eventName]) => eventName === "scroll",
-		);
+    const scrollRegistration = addSpy.mock.calls.find(([eventName]) => eventName === "scroll");
 
-		expect(scrollRegistration).toBeDefined();
+    expect(scrollRegistration).toBeDefined();
 
-		cleanup();
+    cleanup();
 
-		expect(removeSpy).toHaveBeenCalledWith("scroll", scrollRegistration[1]);
+    expect(removeSpy).toHaveBeenCalledWith("scroll", scrollRegistration[1]);
 
-		// Evita dejar referencias innecesarias en el test.
-		expect(element).toBeInTheDocument();
-		expect(addListenerSpy).toBeDefined();
-		expect(removeListenerSpy).toBeDefined();
-	});
+    // Evita dejar referencias innecesarias en el test.
+    expect(element).toBeInTheDocument();
+    expect(addListenerSpy).toBeDefined();
+    expect(removeListenerSpy).toBeDefined();
+  });
 });

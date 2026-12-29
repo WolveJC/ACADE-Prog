@@ -1,18 +1,5 @@
-import React from "react";
-import {
-  afterEach,
-  beforeEach,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
-import {
-  fireEvent,
-  render,
-  screen,
-  waitFor,
-} from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   useNutritionContext: vi.fn(),
@@ -58,26 +45,15 @@ vi.mock("../../src/components/Cafe/TriviaWidget", () => ({
 vi.mock("../../src/components/Cafe/RecipeCard", () => ({
   default: ({ onRecipeLoaded }) => (
     <div data-testid="recipe-card">
-      <button
-        type="button"
-        onClick={() => onRecipeLoaded({ ...mocks.recipeA })}
-      >
+      <button type="button" onClick={() => onRecipeLoaded({ ...mocks.recipeA })}>
         Cargar receta A
       </button>
 
-      <button
-        type="button"
-        onClick={() => onRecipeLoaded({ ...mocks.recipeB })}
-      >
+      <button type="button" onClick={() => onRecipeLoaded({ ...mocks.recipeB })}>
         Cargar receta B
       </button>
 
-      <button
-        type="button"
-        onClick={() =>
-          onRecipeLoaded({ ...mocks.recipeWithoutIngredients })
-        }
-      >
+      <button type="button" onClick={() => onRecipeLoaded({ ...mocks.recipeWithoutIngredients })}>
         Cargar receta sin ingredientes
       </button>
     </div>
@@ -95,11 +71,7 @@ const nutritionResponse = {
   },
 };
 
-const createResponse = ({
-  ok = true,
-  status = 200,
-  data = nutritionResponse,
-} = {}) => ({
+const createResponse = ({ ok = true, status = 200, data = nutritionResponse } = {}) => ({
   ok,
   status,
   json: vi.fn().mockResolvedValue(data),
@@ -218,9 +190,7 @@ describe("CafePage", () => {
       loadRecipe();
 
       await waitFor(() => {
-        expect(mocks.setEdamamData).toHaveBeenCalledWith(
-          nutritionResponse,
-        );
+        expect(mocks.setEdamamData).toHaveBeenCalledWith(nutritionResponse);
       });
     });
 
@@ -245,18 +215,13 @@ describe("CafePage", () => {
         }),
       );
 
-      const consoleError = vi
-        .spyOn(console, "error")
-        .mockImplementation(() => {});
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
       renderCafePage();
       loadRecipe();
 
       await waitFor(() => {
-        expect(mocks.setEdamamData).toHaveBeenCalledWith(
-          null,
-          expect.stringContaining("Límite"),
-        );
+        expect(mocks.setEdamamData).toHaveBeenCalledWith(null, expect.stringContaining("Límite"));
       });
 
       consoleError.mockRestore();
@@ -271,9 +236,7 @@ describe("CafePage", () => {
         }),
       );
 
-      const consoleError = vi
-        .spyOn(console, "error")
-        .mockImplementation(() => {});
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
       renderCafePage();
       loadRecipe();
@@ -297,18 +260,13 @@ describe("CafePage", () => {
         }),
       );
 
-      const consoleError = vi
-        .spyOn(console, "error")
-        .mockImplementation(() => {});
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
       renderCafePage();
       loadRecipe();
 
       await waitFor(() => {
-        expect(mocks.setEdamamData).toHaveBeenCalledWith(
-          null,
-          expect.stringContaining("400"),
-        );
+        expect(mocks.setEdamamData).toHaveBeenCalledWith(null, expect.stringContaining("400"));
       });
 
       consoleError.mockRestore();
@@ -319,18 +277,13 @@ describe("CafePage", () => {
     it("maneja los errores de red", async () => {
       fetch.mockRejectedValue(new TypeError("Failed to fetch"));
 
-      const consoleError = vi
-        .spyOn(console, "error")
-        .mockImplementation(() => {});
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
       renderCafePage();
       loadRecipe();
 
       await waitFor(() => {
-        expect(mocks.setEdamamData).toHaveBeenCalledWith(
-          null,
-          expect.any(String),
-        );
+        expect(mocks.setEdamamData).toHaveBeenCalledWith(null, expect.any(String));
       });
 
       expect(mocks.setIsNutritionLoading).toHaveBeenCalledWith(false);
@@ -378,18 +331,13 @@ describe("CafePage", () => {
     it("vuelve a intentar la misma receta después de un fallo", async () => {
       fetch.mockRejectedValue(new TypeError("Failed to fetch"));
 
-      const consoleError = vi
-        .spyOn(console, "error")
-        .mockImplementation(() => {});
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
       renderCafePage();
       loadRecipe();
 
       await waitFor(() => {
-        expect(mocks.setEdamamData).toHaveBeenCalledWith(
-          null,
-          expect.any(String),
-        );
+        expect(mocks.setEdamamData).toHaveBeenCalledWith(null, expect.any(String));
       });
 
       loadRecipe();
@@ -405,9 +353,7 @@ describe("CafePage", () => {
       fetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
       fetch.mockResolvedValueOnce(createResponse());
 
-      const consoleError = vi
-        .spyOn(console, "error")
-        .mockImplementation(() => {});
+      const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
 
       renderCafePage();
       loadRecipe();

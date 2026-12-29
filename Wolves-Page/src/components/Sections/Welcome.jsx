@@ -1,7 +1,7 @@
-import React, { useCallback } from "react";
-import Avatar from "../UI/Avatar";
 import { motion } from "framer-motion";
+import { useCallback } from "react";
 import { useTransitionContext } from "../../context/TransitionContext";
+import Avatar from "../UI/Avatar";
 
 const Welcome = () => {
   const { startTransition } = useTransitionContext();
@@ -14,7 +14,7 @@ const Welcome = () => {
       e.preventDefault();
       startTransition("/documentacion");
     },
-    [startTransition]
+    [startTransition],
   );
 
   return (

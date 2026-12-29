@@ -1,31 +1,22 @@
-import React from "react";
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  useLocation,
-} from "react-router-dom";
-
-// Componentes de Layout
-import Header from "./components/Layout/Header.jsx";
-import Sidebar from "./components/Layout/Sidebar.jsx";
-import MainContent from "./components/Layout/MainContent.jsx";
-import ContactPage from "./pages/ContactPage.jsx";
+import { Route, BrowserRouter as Router, Routes, useLocation } from "react-router-dom";
+// Componentes y Contextos
+import CustomCursor from "./components/Cursor/CustomCursor.jsx";
 // CafeLayout envuelve CafePage con su propio NutritionProvider,
 // escopado solo a /cafe (antes el Provider vivía en la raíz de
 // toda la app, sin que nadie fuera de /cafe lo necesitara).
 import CafeLayout from "./components/Layout/CafeLayout.jsx";
-import ProjectDocumentationViewer from "./pages/ProjectDocumentationViewer.jsx";
+// Componentes de Layout
+import Header from "./components/Layout/Header.jsx";
+import MainContent from "./components/Layout/MainContent.jsx";
+import Sidebar from "./components/Layout/Sidebar.jsx";
 import TransitionOverlay from "./components/Layout/TransitionOverlay";
-
-// Componentes y Contextos
-import CustomCursor from "./components/Cursor/CustomCursor.jsx";
 import { CarouselProvider } from "./context/GlobalCarousel.jsx";
 import { TransitionProvider } from "./context/TransitionContext";
-
 // Fuente única de verdad del número real de secciones del carrusel
 // (Welcome + páginas de proyectos + AboutMe). Ver utils/chunkProjects.js.
 import { projectsData } from "./data/projects";
+import ContactPage from "./pages/ContactPage.jsx";
+import ProjectDocumentationViewer from "./pages/ProjectDocumentationViewer.jsx";
 import { getUniqueSectionsCount } from "./utils/chunkProjects";
 
 // --------------------------------------------------------
@@ -55,10 +46,7 @@ const LayoutWrapper = () => {
           <Route path="/" element={<MainContent />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/cafe" element={<CafeLayout />} />
-          <Route
-            path="/documentacion"
-            element={<ProjectDocumentationViewer />}
-          />
+          <Route path="/documentacion" element={<ProjectDocumentationViewer />} />
         </Routes>
       </main>
 
@@ -82,10 +70,7 @@ function App() {
         <CustomCursor />
 
         <TransitionProvider>
-          <CarouselProvider
-            totalUniqueSlides={totalUniqueSlides}
-            totalSlides={totalSlides}
-          >
+          <CarouselProvider totalUniqueSlides={totalUniqueSlides} totalSlides={totalSlides}>
             <LayoutWrapper />
           </CarouselProvider>
         </TransitionProvider>

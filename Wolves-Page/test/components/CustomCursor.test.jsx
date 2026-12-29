@@ -1,21 +1,12 @@
-import React from "react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import {
-  act,
-  cleanup,
-  fireEvent,
-  render,
-  screen,
-} from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, useNavigate } from "react-router-dom";
-
-import CustomCursor from "../../src/components/Cursor/CustomCursor";
-
-import TrunkImage from "../../src/components/Cursor/wood_32x32.png";
-import LeafImage from "../../src/components/Cursor/leaf_32x32.png";
-import FlowerImage from "../../src/components/Cursor/flower_32x32.png";
-import CoffeeImage from "../../src/components/Cursor/coffee_32x32.png";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import BreadImage from "../../src/components/Cursor/bread_32x32.png";
+import CustomCursor from "../../src/components/Cursor/CustomCursor";
+import CoffeeImage from "../../src/components/Cursor/coffee_32x32.png";
+import FlowerImage from "../../src/components/Cursor/flower_32x32.png";
+import LeafImage from "../../src/components/Cursor/leaf_32x32.png";
+import TrunkImage from "../../src/components/Cursor/wood_32x32.png";
 
 const CAFE_PATH = "/cafe";
 const ICON_CYCLE_INTERVAL = 5000;
@@ -44,7 +35,7 @@ const renderCursor = (initialPath = "/") => {
     <MemoryRouter initialEntries={[initialPath]}>
       <CustomCursor />
       <NavigationControls />
-    </MemoryRouter>
+    </MemoryRouter>,
   );
 };
 
@@ -130,10 +121,7 @@ describe("CustomCursor", () => {
     it("debe registrar un listener mousemove", () => {
       const addEventListenerSpy = vi.spyOn(window, "addEventListener");
       renderCursor();
-      expect(addEventListenerSpy).toHaveBeenCalledWith(
-        "mousemove",
-        expect.any(Function)
-      );
+      expect(addEventListenerSpy).toHaveBeenCalledWith("mousemove", expect.any(Function));
     });
 
     it("debe retirar el listener mousemove al desmontarse", () => {
@@ -142,15 +130,12 @@ describe("CustomCursor", () => {
 
       const { unmount } = renderCursor();
       const registeredHandler = addEventListenerSpy.mock.calls.find(
-        ([eventName]) => eventName === "mousemove"
+        ([eventName]) => eventName === "mousemove",
       )?.[1];
 
       unmount();
 
-      expect(removeEventListenerSpy).toHaveBeenCalledWith(
-        "mousemove",
-        registeredHandler
-      );
+      expect(removeEventListenerSpy).toHaveBeenCalledWith("mousemove", registeredHandler);
     });
   });
 
@@ -378,15 +363,12 @@ describe("CustomCursor", () => {
 
       renderCursor("/");
       const previousHandler = addEventListenerSpy.mock.calls.find(
-        ([eventName]) => eventName === "mousemove"
+        ([eventName]) => eventName === "mousemove",
       )?.[1];
 
       fireEvent.click(screen.getByRole("button", { name: "Café" }));
 
-      expect(removeEventListenerSpy).toHaveBeenCalledWith(
-        "mousemove",
-        previousHandler
-      );
+      expect(removeEventListenerSpy).toHaveBeenCalledWith("mousemove", previousHandler);
     });
 
     it("debe balancear altas y bajas de mousemove tras cambiar de ruta", () => {
@@ -398,10 +380,10 @@ describe("CustomCursor", () => {
       fireEvent.click(screen.getByRole("button", { name: "Bosque" }));
 
       const adds = addEventListenerSpy.mock.calls.filter(
-        ([eventName]) => eventName === "mousemove"
+        ([eventName]) => eventName === "mousemove",
       ).length;
       const removes = removeEventListenerSpy.mock.calls.filter(
-        ([eventName]) => eventName === "mousemove"
+        ([eventName]) => eventName === "mousemove",
       ).length;
 
       expect(adds).toBeGreaterThan(0);

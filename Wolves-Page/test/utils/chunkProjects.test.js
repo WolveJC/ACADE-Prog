@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from "vitest";
 import {
   chunkProjects,
@@ -22,11 +21,7 @@ describe("chunkProjects", () => {
   });
 
   it("permite utilizar un tamaño personalizado", () => {
-    expect(chunkProjects([1, 2, 3, 4, 5], 2)).toEqual([
-      [1, 2],
-      [3, 4],
-      [5],
-    ]);
+    expect(chunkProjects([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
   });
 
   it("no modifica el array original", () => {

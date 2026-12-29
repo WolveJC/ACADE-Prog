@@ -52,11 +52,13 @@ html {
    juntos. */
 #root,
 #root * {
+  /* biome-ignore lint/complexity/noImportantStyles: requerido para ocultar el cursor nativo */
   cursor: none !important;
 }
 
 /* Tus clases personalizadas siguen funcionando */
 .cursor-none {
+  /* biome-ignore lint/complexity/noImportantStyles: requerido para ocultar el cursor nativo */
   cursor: none !important;
 }
 
@@ -64,16 +66,13 @@ html {
 .flower-trigger,
 a,
 button {
+  /* biome-ignore lint/complexity/noImportantStyles: requerido para ocultar el cursor nativo */
   cursor: none !important;
 }
 
 /* ------------------------------------------------------------- */
 /* 6. Restaurar cursor por defecto en body (no afecta al hook) */
 /* ------------------------------------------------------------- */
-
-body {
-  /* vacío a propósito */
-}
 
 /* ------------------------------------------------------------- */
 /* 7. Scrollbar oculto cross-browser */
@@ -104,7 +103,9 @@ body {
 
 .page-flip {
   transform-origin: center center;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
 }
 
 .page-flip:hover {

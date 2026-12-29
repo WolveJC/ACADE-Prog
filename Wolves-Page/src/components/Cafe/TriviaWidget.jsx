@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { BACKEND_URL } from "../../config/api";
 
 // Paleta de Colores: Pan Tostado/Dorado: #EEDCB3, Café Oscuro: #4B3621

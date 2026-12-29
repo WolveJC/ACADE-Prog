@@ -1,4 +1,3 @@
-import React from "react";
 import profilePic from "../../assets/profile-pic.webp";
 
 const AboutMe = () => {
@@ -74,10 +73,9 @@ const AboutMe = () => {
               sm:text-base
             "
           >
-            Soy un desarrollador en constante crecimiento con una profunda
-            curiosidad por diversas tecnologías. Aunque me considero{" "}
-            <strong>novato en muchas áreas</strong>, me gusta diversificar mis
-            conocimientos explorando <strong>Python, Java y Javascript</strong>.
+            Soy un desarrollador en constante crecimiento con una profunda curiosidad por diversas
+            tecnologías. Aunque me considero <strong>novato en muchas áreas</strong>, me gusta
+            diversificar mis conocimientos explorando <strong>Python, Java y Javascript</strong>.
           </p>
 
           <p
@@ -89,9 +87,8 @@ const AboutMe = () => {
               sm:text-base
             "
           >
-            Mi enfoque está en aprender de manera continua y estructurada, pero
-            también encuentro valor en la <strong>lectura y escritura</strong>,
-            que nutren mi creatividad.
+            Mi enfoque está en aprender de manera continua y estructurada, pero también encuentro
+            valor en la <strong>lectura y escritura</strong>, que nutren mi creatividad.
           </p>
 
           <p
@@ -103,14 +100,12 @@ const AboutMe = () => {
               sm:text-base
             "
           >
-            Me atraen los <strong>videojuegos</strong>, la{" "}
-            <strong>música</strong> y la <strong>cocina</strong>, disciplinas
-            que combinan técnica, narrativa y precisión.
+            Me atraen los <strong>videojuegos</strong>, la <strong>música</strong> y la{" "}
+            <strong>cocina</strong>, disciplinas que combinan técnica, narrativa y precisión.
           </p>
 
           <p className="text-xs sm:text-sm italic text-green-300 mt-3">
-            — "Siempre buscando la intersección entre la creatividad y la
-            funcionalidad."
+            — "Siempre buscando la intersección entre la creatividad y la funcionalidad."
           </p>
         </div>
       </div>

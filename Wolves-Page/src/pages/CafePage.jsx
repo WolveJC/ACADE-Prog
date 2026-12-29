@@ -1,10 +1,10 @@
-import React, { useState, useCallback, useEffect } from "react";
-import usePageTitle from "../hooks/usePageTitle";
+import { useCallback, useEffect, useState } from "react";
+import CafeSidebar from "../components/Cafe/CafeSidebar";
 import RecipeCard from "../components/Cafe/RecipeCard";
 import TriviaWidget from "../components/Cafe/TriviaWidget";
-import CafeSidebar from "../components/Cafe/CafeSidebar";
-import { useNutritionContext } from "../context/NutritionContext";
 import { BACKEND_URL } from "../config/api";
+import { useNutritionContext } from "../context/NutritionContext";
+import usePageTitle from "../hooks/usePageTitle";
 
 // Antes: la key de RapidAPI vivía aquí en texto plano, y este mismo
 // archivo normalizaba los ingredientes (normalizeIngredient /

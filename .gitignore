@@ -6,6 +6,7 @@ Thumbs.db
 
 # Dependencias
 node_modules/
+.angular
 
 # Archivos de compilación
 dist/
